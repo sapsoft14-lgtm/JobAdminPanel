@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
     <title>Admin Control Center - SAP</title>
 
     <!-- ── PWA / "Install app" support ───────────────────────────────────
@@ -72,7 +72,7 @@
         
         .inline-search-group { display: flex; gap: 8px; }
         .btn-search { background-color: #1e3a8a; color: white; border: none; padding: 0 14px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px; white-space: nowrap; }
-        .btn-search:hover { background-color: #1e40af; }
+        @media (hover: hover) { .btn-search:hover { background-color: #1e40af; } }
         
         .btn-blue { background-color: #059669; color: white; padding: 11px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 5px; transition: opacity .15s; }
         .btn-orange { background-color: #ea580c; color: white; padding: 11px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; transition: opacity .15s; }
@@ -96,7 +96,7 @@
         .toast-icon { flex-shrink: 0; }
         .toast-msg { flex: 1; line-height: 1.4; }
         .toast-close { cursor: pointer; opacity: .6; font-weight: 900; flex-shrink: 0; }
-        .toast-close:hover { opacity: 1; }
+        @media (hover: hover) { .toast-close:hover { opacity: 1; } }
         @keyframes toastIn { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
         @keyframes toastOut { to { opacity: 0; transform: translateX(20px); } }
 
@@ -130,9 +130,9 @@
 
         /* Selectable Job Cards -> Administration Modify Overrides auto-fill */
         .job-row-selectable { cursor: pointer; transition: background-color .2s ease; }
-        .job-row-selectable:hover { background-color: #f8fafc; }
+        @media (hover: hover) { .job-row-selectable:hover { background-color: #f8fafc; } }
         .job-row-selected { background-color: #eff6ff; box-shadow: inset 4px 0 0 #1e3a8a; }
-        .job-row-selected:hover { background-color: #eff6ff; }
+        @media (hover: hover) { .job-row-selected:hover { background-color: #eff6ff; } }
 
         /* Hover animation: the inner card lifts, gains a soft shadow and a
            left accent bar slides in, giving clear tactile feedback that the
@@ -154,12 +154,14 @@
             transform-origin: center;
             transition: transform .2s ease;
         }
-        .job-row-selectable:hover .job-card-inner {
-            transform: translateY(-2px) scale(1.003);
-            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.10);
-        }
-        .job-row-selectable:hover .job-card-inner::before {
-            transform: scaleY(1);
+        @media (hover: hover) {
+            .job-row-selectable:hover .job-card-inner {
+                transform: translateY(-2px) scale(1.003);
+                box-shadow: 0 8px 18px rgba(15, 23, 42, 0.10);
+            }
+            .job-row-selectable:hover .job-card-inner::before {
+                transform: scaleY(1);
+            }
         }
         .job-row-selected .job-card-inner::before { transform: scaleY(1); }
         .job-selected-badge { display: none; background: #1e3a8a; color: white; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 20px; margin-bottom: 10px; }
@@ -185,13 +187,13 @@
 
         /* NEW v11.3: "Mark Customer Informed" button + running count badge */
         .btn-informed { background: #ecfeff; color: #0891b2; border: 1px solid #a5f3fc; padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
-        .btn-informed:hover { background: #cffafe; }
+        @media (hover: hover) { .btn-informed:hover { background: #cffafe; } }
         .btn-informed:disabled { opacity: 0.6; cursor: not-allowed; }
         .informed-count-badge { background: #0891b2; color: white; border-radius: 10px; padding: 0 6px; font-size: 10px; font-weight: 800; min-width: 14px; text-align: center; }
 
         /* NEW v11.12: "Send SMS" button — actual text-message customer notification */
         .btn-sms { background: #f0fdf4; color: #15803d; border: 1px solid #86efac; padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; margin-left: 6px; transition: background-color .15s, border-color .15s, color .15s; }
-        .btn-sms:hover { background: #dcfce7; }
+        @media (hover: hover) { .btn-sms:hover { background: #dcfce7; } }
         .btn-sms:disabled { opacity: 0.6; cursor: not-allowed; }
         .btn-sms.btn-sms-success { background: #059669; color: #fff; border-color: #059669; opacity: 1; }
         .btn-sms.btn-sms-fail { background: #dc2626; color: #fff; border-color: #dc2626; opacity: 1; }
@@ -199,22 +201,22 @@
         /* NEW v11.3: Cross-portal notification bell + dropdown panel */
         .notif-bell-wrap { position: relative; }
         .btn-notif-bell { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; position: relative; }
-        .btn-notif-bell:hover { background: #dbeafe; }
+        @media (hover: hover) { .btn-notif-bell:hover { background: #dbeafe; } }
         .notif-badge { background: #dc2626; color: white; font-size: 10px; font-weight: 800; border-radius: 10px; padding: 1px 6px; position: absolute; top: -7px; right: -7px; }
         .notif-panel { position: absolute; top: calc(100% + 8px); right: 0; width: 340px; max-height: 420px; overflow-y: auto; background: white; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); z-index: 5000; }
         .notif-panel-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-weight: bold; font-size: 12px; color: #1e3a8a; position: sticky; top: 0; background: white; }
         .notif-panel-header button { background: #1e3a8a; color: white; border: none; padding: 4px 10px; border-radius: 5px; font-size: 11px; cursor: pointer; font-weight: bold; }
         .notif-item { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-size: 12px; display: flex; gap: 9px; align-items: flex-start; cursor: pointer; transition: background-color .15s; }
-        .notif-item:hover { background-color: #f8fafc; }
+        @media (hover: hover) { .notif-item:hover { background-color: #f8fafc; } }
         .notif-item.unread { background: #eff6ff; }
-        .notif-item.unread:hover { background: #dbeafe; }
+        @media (hover: hover) { .notif-item.unread:hover { background: #dbeafe; } }
         .notif-item .notif-meta { display: flex; justify-content: space-between; color: #94a3b8; font-size: 10px; margin-bottom: 3px; }
         .notif-item .notif-note { color: #64748b; margin-top: 3px; }
         .notif-empty { text-align: center; color: #94a3b8; font-size: 12px; padding: 22px 10px; }
         /* NEW: "View more" pagination footer for the notification panel */
         .notif-view-more-row { padding: 10px 12px; text-align: center; }
         .btn-notif-view-more { background: #f8fafc; color: #1e3a8a; border: 1px solid #cbd5e1; padding: 7px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; cursor: pointer; }
-        .btn-notif-view-more:hover { background: #eff6ff; }
+        @media (hover: hover) { .btn-notif-view-more:hover { background: #eff6ff; } }
         .btn-notif-view-more:disabled { opacity: 0.6; cursor: not-allowed; }
         /* NEW: profile-photo avatar per notification, same lookup
            (adminProfilePicsCache) already used for the activity feed —
@@ -259,16 +261,16 @@
         .hc-edited { font-size: 10px; color: #94a3b8; font-style: italic; }
         .hc-admin-tools { margin-left: auto; display: inline-flex; gap: 6px; }
         .hc-icon-btn { background: none; border: none; cursor: pointer; font-size: 12px; padding: 2px 4px; border-radius: 4px; opacity: .75; }
-        .hc-icon-btn:hover { opacity: 1; background: #f1f5f9; }
+        @media (hover: hover) { .hc-icon-btn:hover { opacity: 1; background: #f1f5f9; } }
         .hc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
         .hc-chip { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 20px; padding: 2px 9px; font-size: 12px; cursor: pointer; line-height: 1.5; }
-        .hc-chip:hover { background: #e2e8f0; }
+        @media (hover: hover) { .hc-chip:hover { background: #e2e8f0; } }
         .hc-chip-mine { background: #dbeafe; border-color: #93c5fd; color: #1e3a8a; font-weight: 700; }
         .hc-btn { background: none; border: none; color: #2563eb; font-weight: 700; font-size: 11px; cursor: pointer; padding: 2px 4px; }
-        .hc-btn:hover { text-decoration: underline; }
+        @media (hover: hover) { .hc-btn:hover { text-decoration: underline; } }
         .hc-picker { display: none; gap: 4px; background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 3px 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
         .hc-picker button { background: none; border: none; font-size: 17px; cursor: pointer; padding: 1px 3px; border-radius: 6px; }
-        .hc-picker button:hover { background: #f1f5f9; transform: scale(1.15); }
+        @media (hover: hover) { .hc-picker button:hover { background: #f1f5f9; transform: scale(1.15); } }
         .hc-replies { margin-top: 8px; padding-left: 10px; border-left: 3px solid #e2e8f0; display: flex; flex-direction: column; gap: 6px; }
         .hc-reply { font-size: 12px; }
         .hc-reply-head { display: flex; gap: 8px; align-items: center; color: #64748b; font-size: 11px; }
@@ -280,11 +282,11 @@
         .hc-box-row button { border: none; border-radius: 6px; padding: 4px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
         .hc-save { background: #1e3a8a; color: #fff; }
         .hc-cancel { background: #e2e8f0; color: #334155; }
-        body.dark-mode .hc-icon-btn:hover { background: #334155; }
+        @media (hover: hover) { body.dark-mode .hc-icon-btn:hover { background: #334155; } }
         body.dark-mode .hc-chip { background: #0f172a; border-color: #334155; color: #e2e8f0; }
         body.dark-mode .hc-chip-mine { background: #12305c; border-color: #2563eb; color: #93c5fd; }
         body.dark-mode .hc-picker { background: #1e293b; border-color: #334155; }
-        body.dark-mode .hc-picker button:hover { background: #334155; }
+        @media (hover: hover) { body.dark-mode .hc-picker button:hover { background: #334155; } }
         body.dark-mode .hc-replies { border-left-color: #334155; }
         body.dark-mode .hc-reply-head b { color: #e2e8f0; }
         body.dark-mode .hc-reply-text { color: #cbd5e1; }
@@ -300,7 +302,7 @@
             .admin-tab-btn { flex-shrink: 0; }
         }
         .admin-tab-btn { background: white; border: 1px solid #e2e8f0; color: #475569; padding: 9px 18px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; transition: all .15s; }
-        .admin-tab-btn:hover { background: #f8fafc; }
+        @media (hover: hover) { .admin-tab-btn:hover { background: #f8fafc; } }
         .admin-tab-btn.active { background: #1e3a8a; color: white; border-color: #1e3a8a; }
         body.dark-mode .admin-tab-btn { background: #1e293b; border-color: #334155; color: #cbd5e1; }
         body.dark-mode .admin-tab-btn.active { background: #2563eb; border-color: #2563eb; color: white; }
@@ -316,16 +318,16 @@
            — the job status badge above is the visual focal point, these are
            supporting actions and shouldn't compete with it. */
         .btn-invoice-link { display: inline-flex; align-items: center; gap: 5px; background: #f5f3ff; color: #6d28d9; border: 1.5px solid #ddd6fe; margin-left: 10px; margin-top: 6px; cursor: pointer; font-size: 10.5px; font-weight: 700; padding: 5px 11px; border-radius: 20px; text-decoration: none; transition: background .15s ease, border-color .15s ease; }
-        .btn-invoice-link:hover { background: #ede9fe; border-color: #c4b5fd; }
+        @media (hover: hover) { .btn-invoice-link:hover { background: #ede9fe; border-color: #c4b5fd; } }
         .btn-invoice-link:active { transform: translateY(0); }
 
         /* Pill-button treatment for the job queue's View History / Reprint Card actions, matching the Invoice button */
         .btn-pill-action { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; cursor: pointer; font-size: 10.5px; font-weight: 700; padding: 5px 11px; border-radius: 20px; text-decoration: none; border: 1.5px solid transparent; transition: background .15s ease, border-color .15s ease; }
         .btn-pill-action:active { transform: translateY(0); }
         .btn-history-link { background: #eff6ff; color: #2563eb; border-color: #bfdbfe; }
-        .btn-history-link:hover { background: #dbeafe; border-color: #93c5fd; }
+        @media (hover: hover) { .btn-history-link:hover { background: #dbeafe; border-color: #93c5fd; } }
         .btn-print-link { background: #ecfdf5; color: #059669; border-color: #a7f3d0; margin-left: 10px; }
-        .btn-print-link:hover { background: #d1fae5; border-color: #6ee7b7; }
+        @media (hover: hover) { .btn-print-link:hover { background: #d1fae5; border-color: #6ee7b7; } }
 
         /* ── Invoice editor modal ─────────────────────────────────────────── */
         .invoice-modal-overlay { display: none; position: fixed; z-index: 10001; left: 0; top: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.55); align-items: flex-start; justify-content: center; overflow-y: auto; padding: 30px 12px; }
@@ -350,7 +352,7 @@
         /* ── Lightbox zoom/rotate toolbar (job photo viewer) ─────────────── */
         .lightbox-toolbar { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 8px; border-radius: 30px; z-index: 10002; }
         .lightbox-tool-btn { width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(255,255,255,0.16); color: #fff; font-size: 17px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s; }
-        .lightbox-tool-btn:hover { background: rgba(255,255,255,0.32); }
+        @media (hover: hover) { .lightbox-tool-btn:hover { background: rgba(255,255,255,0.32); } }
         .lightbox-tool-btn:active { background: rgba(255,255,255,0.45); }
         .lightbox-zoom-pct { color: rgba(255,255,255,0.85); font-size: 11px; font-weight: 700; display: flex; align-items: center; padding: 0 4px; min-width: 34px; justify-content: center; }
         .lightbox-hint { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.55); font-size: 11px; font-weight: 600; letter-spacing: .02em; pointer-events: none; }
@@ -373,7 +375,8 @@
         .suggest-dropdown { position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid #cbd5e1; border-radius: 0 0 6px 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 999; max-height: 180px; overflow-y: auto; display: none; }
         .suggest-item { padding: 8px 10px; font-size: 13px; cursor: pointer; border-bottom: 1px solid #f1f5f9; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .suggest-item:last-child { border-bottom: none; }
-        .suggest-item:hover, .suggest-item.active { background: #eff6ff; color: #1e3a8a; }
+        .suggest-item.active { background: #eff6ff; color: #1e3a8a; }
+        @media (hover: hover) { .suggest-item:hover { background: #eff6ff; color: #1e3a8a; } }
         .suggest-item strong { color: #1e3a8a; }
 
         /* Date Range Filter Row */
@@ -381,10 +384,10 @@
         .date-filter-bar label { font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; white-space: nowrap; margin: 0; }
         .date-filter-bar input[type="date"] { padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background-color: #f8fafc; width: auto; }
         .btn-reset-filters { background: #dc2626; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; white-space: nowrap; display: flex; align-items: center; gap: 5px; margin-left: auto; }
-        .btn-reset-filters:hover { background: #b91c1c; }
+        @media (hover: hover) { .btn-reset-filters:hover { background: #b91c1c; } }
         .date-active-badge { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 4px; font-size: 11px; font-weight: bold; padding: 3px 8px; display: none; }
         .btn-report { background: #1e3a8a; }
-        .btn-report:hover { background: #1e40af; }
+        @media (hover: hover) { .btn-report:hover { background: #1e40af; } }
 
         /* ── Login Gate ─────────────────────────────────────────────────── */
         .login-gate { position: fixed; inset: 0; background: linear-gradient(135deg, #1e3a8a, #0f172a); display: flex; align-items: center; justify-content: center; z-index: 20000; }
@@ -432,12 +435,12 @@
         .dashboard-panels-row .card { margin-bottom: 0; display: flex; flex-direction: column; }
         .collapsible-section { border-radius: 10px; }
         .collapsible-header { display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 16px; font-size: 13px; font-weight: 700; color: #1e3a8a; box-shadow: 0 2px 6px rgba(0,0,0,0.03); margin-bottom: 12px; }
-        .collapsible-header:hover { background: #f8fafc; }
+        @media (hover: hover) { .collapsible-header:hover { background: #f8fafc; } }
         .collapsible-chevron { font-size: 13px; color: #64748b; transition: transform .25s ease; }
         .collapsible-section.collapsed .collapsible-chevron { transform: rotate(-90deg); }
         .collapsible-section.collapsed .dashboard-panels-row { display: none; }
         body.dark-mode .collapsible-header { background: #1e293b; border-color: #334155; color: #e2e8f0; }
-        body.dark-mode .collapsible-header:hover { background: #263449; }
+        @media (hover: hover) { body.dark-mode .collapsible-header:hover { background: #263449; } }
         @media (max-width: 900px) {
             .dashboard-panels-row { grid-template-columns: 1fr; }
         }
@@ -456,7 +459,7 @@
         .oldest-slide-empty { font-size: 12px; color: #94a3b8; text-align: center; padding: 30px 0; }
         .oldest-slide-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
         .oldest-slide-nav button { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-weight: 800; font-size: 12px; line-height: 1; display: flex; align-items: center; justify-content: center; }
-        .oldest-slide-nav button:hover { background: #dbeafe; }
+        @media (hover: hover) { .oldest-slide-nav button:hover { background: #dbeafe; } }
         .oldest-slide-dots { display: flex; gap: 6px; }
         .oldest-slide-dot { width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1; cursor: pointer; transition: background .15s, transform .15s; }
         .oldest-slide-dot.active { background: #1e3a8a; transform: scale(1.25); }
@@ -468,7 +471,7 @@
         body.dark-mode .oldest-slide-nav button { background: #0c2440; border-color: #1e3a8a; color: #93c5fd; }
 
         .btn-logout { background: #dc2626; color: white; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; }
-        .btn-logout:hover { background: #b91c1c; }
+        @media (hover: hover) { .btn-logout:hover { background: #b91c1c; } }
 
         /* ── Dark Mode Toggle Switch (reuses .switch-container/.switch/.slider) ── */
         .theme-toggle-wrap { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: bold; color: #475569; }
@@ -491,14 +494,15 @@
         body.dark-mode .table-responsive-wrapper { background: #1e293b; border-color: #334155; }
         body.dark-mode .pipeline-table th { background: #0f172a; border-bottom-color: #334155; color: #93c5fd; }
         body.dark-mode .pipeline-table td { border-bottom-color: #334155; color: #e2e8f0; }
-        body.dark-mode .job-row-selectable:hover { background-color: #1e293b; }
+        @media (hover: hover) { body.dark-mode .job-row-selectable:hover { background-color: #1e293b; } }
         body.dark-mode .job-row-selected { background-color: #1e3a5f; box-shadow: inset 4px 0 0 #60a5fa; }
-        body.dark-mode .job-row-selected:hover { background-color: #1e3a5f; }
+        @media (hover: hover) { body.dark-mode .job-row-selected:hover { background-color: #1e3a5f; } }
         body.dark-mode .job-card-inner::before { background: #60a5fa; }
-        body.dark-mode .job-row-selectable:hover .job-card-inner { box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45); }
+        @media (hover: hover) { body.dark-mode .job-row-selectable:hover .job-card-inner { box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45); } }
         body.dark-mode .suggest-dropdown { background: #1e293b; border-color: #334155; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
         body.dark-mode .suggest-item { color: #e2e8f0; border-bottom-color: #334155; }
-        body.dark-mode .suggest-item:hover, body.dark-mode .suggest-item.active { background: #334155; color: #93c5fd; }
+        body.dark-mode .suggest-item.active { background: #334155; color: #93c5fd; }
+        @media (hover: hover) { body.dark-mode .suggest-item:hover { background: #334155; color: #93c5fd; } }
         body.dark-mode .suggest-item strong { color: #93c5fd; }
         body.dark-mode .history-inline-panel { background: #0f172a; border-color: #334155; }
         body.dark-mode .admin-timeline-node { border-bottom-color: #334155; }
@@ -520,16 +524,16 @@
            soft-outlined language as light mode, recolored onto dark chips so
            they match the rest of the dark theme instead of staying pale. */
         body.dark-mode .btn-history-link { background: #0c2440; color: #60a5fa; border-color: #1e3a8a; }
-        body.dark-mode .btn-history-link:hover { background: #123058; border-color: #2563eb; }
+        @media (hover: hover) { body.dark-mode .btn-history-link:hover { background: #123058; border-color: #2563eb; } }
         body.dark-mode .btn-print-link { background: #052e1f; color: #34d399; border-color: #065f46; }
-        body.dark-mode .btn-print-link:hover { background: #064e3b; border-color: #10b981; }
+        @media (hover: hover) { body.dark-mode .btn-print-link:hover { background: #064e3b; border-color: #10b981; } }
         body.dark-mode .btn-invoice-link { background: #2e1065; color: #c4b5fd; border-color: #5b21b6; }
-        body.dark-mode .btn-invoice-link:hover { background: #3b0764; border-color: #7c3aed; }
+        @media (hover: hover) { body.dark-mode .btn-invoice-link:hover { background: #3b0764; border-color: #7c3aed; } }
         body.dark-mode .btn-informed { background: #083344; color: #67e8f9; border-color: #0e7490; }
-        body.dark-mode .btn-informed:hover { background: #0c4a5e; border-color: #0891b2; }
+        @media (hover: hover) { body.dark-mode .btn-informed:hover { background: #0c4a5e; border-color: #0891b2; } }
         body.dark-mode .btn-informed:disabled { opacity: 0.5; }
         body.dark-mode .btn-sms { background: #052e16; color: #86efac; border-color: #15803d; }
-        body.dark-mode .btn-sms:hover { background: #0a3f21; border-color: #22c55e; }
+        @media (hover: hover) { body.dark-mode .btn-sms:hover { background: #0a3f21; border-color: #22c55e; } }
         body.dark-mode .btn-sms:disabled { opacity: 0.5; }
         body.dark-mode .btn-sms.btn-sms-success { background: #059669; color: #fff; border-color: #059669; }
         body.dark-mode .btn-sms.btn-sms-fail { background: #dc2626; color: #fff; border-color: #dc2626; }
@@ -588,7 +592,7 @@ body.dark-mode .sms-status-badge.sms-badge-fail { background: #450a0a; color: #f
     background: #eef2ff; color: #3730a3; border: 1px dashed #a5b4fc;
     border-radius: 6px; font-weight: 700; font-size: 12.5px; cursor: pointer;
 }
-.add-bulk-item-btn:hover { background: #e0e7ff; }
+@media (hover: hover) { .add-bulk-item-btn:hover { background: #e0e7ff; } }
 body.dark-mode .add-bulk-item-btn { background: #1e1b4b; color: #c7d2fe; border-color: #4338ca; }
 
 .bulk-item-row {
@@ -606,7 +610,7 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
     background: #fee2e2; color: #b91c1c; border: none; padding: 4px 9px;
     border-radius: 5px; font-size: 11px; font-weight: 700; cursor: pointer;
 }
-.bulk-item-remove-btn:hover { background: #fecaca; }
+@media (hover: hover) { .bulk-item-remove-btn:hover { background: #fecaca; } }
 
 .bulk-mode-hint {
     font-size: 11px; color: #64748b; margin: -4px 0 8px 0; font-style: italic;
@@ -757,7 +761,7 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
                 <div class="form-group">
                     <label>Mobile Number</label>
                     <div class="inline-search-group">
-                        <input type="text" id="mobile" placeholder="Enter phone..." required="" autocomplete="off" oninput="triggerSuggestion('mobile', this.value)">
+                        <input type="text" id="mobile" inputmode="tel" enterkeyhint="search" autocorrect="off" placeholder="Enter phone..." required="" autocomplete="off" oninput="triggerSuggestion('mobile', this.value)">
                         <button type="button" class="btn-search" onclick="lookupReturningCustomer()">🔍 Check Customer</button>
                     </div>
                     <div class="suggest-dropdown" id="suggest-mobile"></div>
@@ -790,7 +794,7 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
                 </div>
                 <div class="form-group" style="position:relative;">
                     <label>Serial Number</label>
-                    <input type="text" id="serial" placeholder="e.g. 5CD1234XYZ" autocomplete="off" oninput="triggerSuggestion('serial', this.value)">
+                    <input type="text" id="serial" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. 5CD1234XYZ" autocomplete="off" oninput="triggerSuggestion('serial', this.value)">
                     <div class="suggest-dropdown" id="suggest-serial"></div>
                 </div>
                 <div class="form-group" style="position:relative;">
@@ -801,9 +805,9 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
                 <div class="form-group">
                     <label>Repair Estimate Range (Rs.) <span style="font-weight:400; color:#94a3b8;">— optional</span></label>
                     <div style="display:flex; align-items:center; gap:8px;">
-                        <input type="number" id="estimatePriceMin" placeholder="Min e.g. 3000" min="0" step="0.01" autocomplete="off" oninput="syncEstimateRangeHint()" style="flex:1;">
+                        <input type="number" inputmode="decimal" id="estimatePriceMin" placeholder="Min e.g. 3000" min="0" step="0.01" autocomplete="off" oninput="syncEstimateRangeHint()" style="flex:1;">
                         <span style="color:#94a3b8; font-weight:bold;">–</span>
-                        <input type="number" id="estimatePriceMax" placeholder="Max e.g. 5000" min="0" step="0.01" autocomplete="off" oninput="syncEstimateRangeHint()" style="flex:1;">
+                        <input type="number" inputmode="decimal" id="estimatePriceMax" placeholder="Max e.g. 5000" min="0" step="0.01" autocomplete="off" oninput="syncEstimateRangeHint()" style="flex:1;">
                     </div>
                     <div id="estimateRangeHint" style="font-size:11px; color:#7c3aed; font-weight:700; margin-top:4px;"></div>
                 </div>
@@ -849,7 +853,7 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
                     ✓ Loaded from Job Card #<span id="overrideSelectedBadgeNum"></span>
                     <span onclick="clearOverrideSelection()" role="button" tabindex="0" aria-label="Clear selected job" style="cursor:pointer; font-weight:900; margin-left:2px;" title="Clear">✕</span>
                 </div>
-                <div class="form-group"><label>Job # <span style="font-weight:400; color:#94a3b8; text-transform:none;">— or click a job card below to auto-fill</span></label><input type="number" id="oJobNum" required=""></div>
+                <div class="form-group"><label>Job # <span style="font-weight:400; color:#94a3b8; text-transform:none;">— or click a job card below to auto-fill</span></label><input type="number" inputmode="numeric" id="oJobNum" required=""></div>
                 <div class="row">
                     <div class="form-group"><label>Workshop Location</label><select id="oWorkshop"><option value="">Override Location</option><option value="SAP -  Shop 14">SAP -  Shop 14</option><option value="kalagedihen prj">kalagedihen prj</option><option value="Mr. Gayan - Kadawatha">Mr. Gayan - Kadawatha</option><option value="SAP - Shop 68">SAP - Shop 68</option><option value="SAP CCTV Shop Gampaha">SAP CCTV Shop Gampaha</option><option value="Smart Technology">Smart Technology</option><option value="Ishika - Udigampola">Ishika - Udigampola</option></select></div>
                     <div class="form-group"><label>Tech Assignment</label><select id="oTech"><option value="">Assign Person</option><option value="WM Nayanajijth">WM Nayanajijth</option><option value="Supun Samarasinghe">Supun Samarasinghe</option><option value="Isuru Lakshitha">Isuru Lakshitha</option><option value="Ayesh Harshana">Ayesh Harshana</option><option value="Dilka Dulakshana">Dilka Dulakshana</option><option value="Front Officer">Front Officer</option><option value="Chamith Sandeepa">Chamith Sandeepa</option><option value="Pradeep Kaushalya">Pradeep Kaushalya</option></select></div>
@@ -870,7 +874,7 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
                 </div>
                 <div class="row">
                     <div class="form-group"><label>Repair Estimate Price <span style="font-weight:400; color:#94a3b8; text-transform:none;">— can be a range e.g. 3000 - 5000</span></label><input type="text" id="oEstimatePrice" placeholder="Leave blank to keep unchanged"></div>
-                    <div class="form-group"><label>Final Total Price</label><input type="number" id="oTotalPrice" placeholder="Leave blank to keep unchanged"></div>
+                    <div class="form-group"><label>Final Total Price</label><input type="number" inputmode="decimal" id="oTotalPrice" placeholder="Leave blank to keep unchanged"></div>
                 </div>
 
                 <!-- ── Super Admin only: full job-detail edit fields ────────────── -->
@@ -956,9 +960,9 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
         </div>
 
         <div class="controls-bar">
-            <input type="text" id="fJobNum" placeholder="🔎 Search Job # (separate)" oninput="renderPipelineTable()">
+            <input type="text" id="fJobNum" inputmode="numeric" enterkeyhint="search" placeholder="🔎 Search Job # (separate)" oninput="renderPipelineTable()">
             <div style="position:relative; grid-column: span 2;">
-                <input type="text" id="fQuickSearch" placeholder="🔍 Search Phone, Customer, Model, Serial # or Fault..." oninput="renderPipelineTable(); triggerSuggestion('fQuickSearch', this.value)" autocomplete="off" style="width:100%; box-sizing:border-box;">
+                <input type="text" id="fQuickSearch" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="🔍 Search Phone, Customer, Model, Serial # or Fault..." oninput="renderPipelineTable(); triggerSuggestion('fQuickSearch', this.value)" autocomplete="off" style="width:100%; box-sizing:border-box;">
                 <div class="suggest-dropdown" id="suggest-fQuickSearch"></div>
             </div>
             <select id="fItemType" onchange="renderPipelineTable()">
@@ -1364,7 +1368,7 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
             <div class="invoice-totals-row" id="cbBalRow"><span>Balance</span><span id="cbBalOut">Rs. 0.00</span></div></div>
         <label id="cbHideOutWrap" style="display:flex; align-items:center; gap:8px; margin-top:10px; font-size:13px; font-weight:600; color:#475569; cursor:pointer;"><input type="checkbox" id="cbHideOut" style="width:auto; margin:0;"> Hide balance / outstanding on the printed bill</label>
         <div class="row" style="margin-top:14px;">
-            <div class="form-group" id="cbPaidWrap"><label>Amount Paid</label><input type="number" id="cbPaid" value="0" min="0" oninput="cbRecalc()"></div>
+            <div class="form-group" id="cbPaidWrap"><label>Amount Paid</label><input type="number" inputmode="decimal" id="cbPaid" value="0" min="0" oninput="cbRecalc()"></div>
             <div class="form-group" id="cbMethodWrap"><label>Payment Method</label><select id="cbMethod"><option>Cash</option><option>Card</option><option>Bank Transfer</option><option>Online</option></select></div>
             <div class="form-group" id="cbValidWrap"><label>Valid Until</label><input type="date" id="cbValid"></div>
         </div>
@@ -1430,7 +1434,7 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
         <div class="row" style="margin-top:14px;">
             <div class="form-group">
                 <label>Amount Paid</label>
-                <input type="number" id="invAmountPaid" value="0" min="0" oninput="recalcInvoiceTotals()">
+                <input type="number" inputmode="decimal" id="invAmountPaid" value="0" min="0" oninput="recalcInvoiceTotals()">
             </div>
             <div class="form-group">
                 <label>Payment Method</label>
@@ -1782,9 +1786,9 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
             <div class="form-group">
                 <label>Repair Estimate Range (Rs.) <span style="font-weight:400; color:#94a3b8;">— optional</span></label>
                 <div style="display:flex; align-items:center; gap:8px;">
-                    <input type="number" class="bulkEstimateMin" placeholder="Min e.g. 3000" min="0" step="0.01" style="flex:1;">
+                    <input type="number" inputmode="decimal" class="bulkEstimateMin" placeholder="Min e.g. 3000" min="0" step="0.01" style="flex:1;">
                     <span style="color:#94a3b8; font-weight:bold;">–</span>
-                    <input type="number" class="bulkEstimateMax" placeholder="Max e.g. 5000" min="0" step="0.01" style="flex:1;">
+                    <input type="number" inputmode="decimal" class="bulkEstimateMax" placeholder="Max e.g. 5000" min="0" step="0.01" style="flex:1;">
                 </div>
             </div>
             <div class="row">
@@ -2288,8 +2292,8 @@ function createJitteredPoller(fn, baseMs, jitterMs) {
         if (oldestJobsAutoplayTimer) { clearInterval(oldestJobsAutoplayTimer); oldestJobsAutoplayTimer = null; }
     }
 
-    function pauseOldestJobsAutoplay() { oldestJobsAutoplayPaused = true; }
-    function resumeOldestJobsAutoplay() { oldestJobsAutoplayPaused = false; }
+    function pauseOldestJobsAutoplay() { if (window.matchMedia('(hover: none)').matches) return; oldestJobsAutoplayPaused = true; }
+    function resumeOldestJobsAutoplay() { if (window.matchMedia('(hover: none)').matches) return; oldestJobsAutoplayPaused = false; }
     // ─────────────────────────────────────────────────────────────────────────
 
     function resetAllFilters() {
@@ -4518,10 +4522,10 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
         const warranty = item && item.warranty ? item.warranty : '';
         tr.innerHTML = `
             <td><input type="text" value="${(desc || '').replace(/"/g,'&quot;')}" oninput="recalcInvoiceTotals()" placeholder="e.g. Printer/Scanner Repairing &amp; Service"></td>
-            <td><input type="number" min="0" step="0.01" class="li-price" value="${price}" oninput="recalcInvoiceTotals()"></td>
-            <td><input type="number" min="0" step="0.01" class="li-discount" value="${discount}" oninput="recalcInvoiceTotals()"></td>
+            <td><input type="number" inputmode="decimal" min="0" step="0.01" class="li-price" value="${price}" oninput="recalcInvoiceTotals()"></td>
+            <td><input type="number" inputmode="decimal" min="0" step="0.01" class="li-discount" value="${discount}" oninput="recalcInvoiceTotals()"></td>
             <td class="line-disprice-out">Rs. 0.00</td>
-            <td><input type="number" min="0" step="1" class="li-qty" value="${qty}" oninput="recalcInvoiceTotals()"></td>
+            <td><input type="number" inputmode="numeric" min="0" step="1" class="li-qty" value="${qty}" oninput="recalcInvoiceTotals()"></td>
             <td class="line-amount-out">Rs. 0.00</td>
             <td>
                 <input type="text" class="li-warranty" list="warPeriodList" placeholder="Select / type" autocomplete="off" style="width:100%;" oninput="recalcInvoiceTotals()">
@@ -5191,9 +5195,9 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
     function cbAddLine(it) {
         const id = 'cb-' + (cbSeq++), tr = document.createElement('tr'); tr.id = id; it = it || {};
         tr.innerHTML = `<td><input type="text" value="${esc_(it.desc || '')}" oninput="cbRecalc()" placeholder="Item / service"></td>
-            <td><input type="number" min="0" step="0.01" class="cb-price" value="${it.price ?? ''}" oninput="cbRecalc()"></td>
-            <td><input type="number" min="0" step="0.01" class="cb-disc" value="${it.discount ?? 0}" oninput="cbRecalc()"></td>
-            <td><input type="number" min="0" step="1" class="cb-qty" value="${it.qty ?? 1}" oninput="cbRecalc()"></td>
+            <td><input type="number" inputmode="decimal" min="0" step="0.01" class="cb-price" value="${it.price ?? ''}" oninput="cbRecalc()"></td>
+            <td><input type="number" inputmode="decimal" min="0" step="0.01" class="cb-disc" value="${it.discount ?? 0}" oninput="cbRecalc()"></td>
+            <td><input type="number" inputmode="numeric" min="0" step="1" class="cb-qty" value="${it.qty ?? 1}" oninput="cbRecalc()"></td>
             <td class="cb-amt">Rs. 0.00</td><td><input type="text" class="cb-war" list="warPeriodList" placeholder="Select / type" autocomplete="off" style="width:100%;" oninput="cbRecalc()"></td><td><span class="invoice-line-remove" onclick="document.getElementById('${id}').remove(); cbRecalc()">✕</span></td>`;
         document.getElementById('cbLines').appendChild(tr); tr.querySelector('.cb-war').value = it.warranty || ''; cbRecalc();
     }
@@ -5867,7 +5871,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
         position: absolute; top: 12px; right: 16px; font-size: 20px; font-weight: 900;
         color: rgba(255,255,255,0.7); cursor: pointer; line-height: 1;
     }
-    .action-choice-close-x:hover { color: #fff; }
+    @media (hover: hover) { .action-choice-close-x:hover { color: #fff; } }
 
     .action-choice-icon { font-size: 38px; margin-bottom: 6px; }
     .action-choice-title { font-size: 19px; font-weight: 800; color: #fff; margin: 2px 0 4px; text-shadow: 0 1px 0 rgba(0,0,0,0.15); }
@@ -5880,7 +5884,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
         cursor: pointer; margin-bottom: 10px; text-align: left;
         transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
     }
-    .action-choice-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.25); background: #fff; }
+    @media (hover: hover) { .action-choice-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.25); background: #fff; } }
     .action-choice-btn:active { transform: translateY(0); }
     .action-choice-btn .ac-emoji { font-size: 19px; flex-shrink: 0; }
     .action-choice-btn .ac-btn-sub { display: block; font-size: 10.5px; font-weight: 600; color: #64748b; margin-top: 1px; }
@@ -5890,7 +5894,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
         font-size: 11.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
         cursor: pointer; padding: 6px;
     }
-    .action-choice-cancel:hover { color: #fff; }
+    @media (hover: hover) { .action-choice-cancel:hover { color: #fff; } }
 </style>
 
 <div id="actionChoiceOverlay">
@@ -6047,7 +6051,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
         padding: 9px 22px; border-radius: 30px; font-weight: 800; font-size: 12px; letter-spacing: 0.5px;
         cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
-    .bday-close-btn:hover { background: #fff; }
+    @media (hover: hover) { .bday-close-btn:hover { background: #fff; } }
 
     .bday-balloon {
         position: absolute; bottom: -40px; width: 34px; height: 44px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
@@ -6615,7 +6619,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
 <style>
     .urg-job-badge { display:inline-block; margin:3px 0 2px; background:linear-gradient(135deg,#ef476f,#b91c1c); color:#fff; font-weight:800; font-size:10px; letter-spacing:.3px; padding:2px 8px; border-radius:999px; box-shadow:0 0 8px rgba(220,38,38,.45); }
     .urg-link { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
-    .urg-link:hover { color: #dc2626 !important; }
+    @media (hover: hover) { .urg-link:hover { color: #dc2626 !important; } }
     .urg-count-chip { display:inline-block; margin-left:5px; padding:0 6px; border-radius:9px; background:#dc2626; color:#fff; font-size:10px; font-weight:800; line-height:16px; }
     .btn-urgent-req { position:relative; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:7px 12px; border-radius:6px; cursor:pointer; font-weight:bold; font-size:13px; }
     .btn-urgent-req.has-pending { animation: urgPulse 1.6s infinite; }
@@ -6988,7 +6992,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
     body.dark-mode .sap-clock-date { color:#94a3b8; }
 
     .btn-bday-list { background:#7c3aed; color:#fff; border:none; padding:7px 12px; border-radius:6px; cursor:pointer; font-weight:bold; font-size:13px; white-space:nowrap; position:relative; }
-    .btn-bday-list:hover { background:#6d28d9; }
+    @media (hover: hover) { .btn-bday-list:hover { background:#6d28d9; } }
     .btn-bday-list .bl-dot { position:absolute; top:-5px; right:-5px; background:#f59e0b; color:#fff; font-size:10px; font-weight:800; min-width:16px; height:16px; line-height:16px; border-radius:8px; text-align:center; padding:0 3px; display:none; }
 
     #bdayListOverlay { position:fixed; inset:0; z-index:9990; background:rgba(15,23,42,0.55); display:none; align-items:center; justify-content:center; padding:14px; }
@@ -7111,5 +7115,180 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
 })();
 </script>
 <!-- ══════════════════════════════ END CLOCK + BIRTHDAY LIST ══════════════════════════════ -->
+
+<!-- ══════════════════ TOUCH LAYER (added) ══════════════════
+     Everything here is gated on pointer/hover capability, not screen
+     width, so a big tablet gets finger-sized targets too and a small
+     desktop window is left alone. -->
+<style id="touch-layer">
+/* Safe areas: viewport-fit=cover + black-translucent status bar means
+   content otherwise slides under the notch / status bar / home bar. */
+body { padding-top: max(20px, env(safe-area-inset-top)); padding-bottom: max(20px, env(safe-area-inset-bottom));
+       padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+@media (max-width: 1100px) {
+  body { padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom));
+         padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+}
+.toast-stack { bottom: max(20px, env(safe-area-inset-bottom)); right: max(20px, env(safe-area-inset-right)); }
+@media (max-width: 480px) {
+  .toast-stack { left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+.login-gate { overflow-y: auto; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); box-sizing: border-box; }
+.lightbox-modal { height: 100vh; height: 100dvh; touch-action: none; overscroll-behavior: contain; }
+.lightbox-toolbar { bottom: max(26px, calc(env(safe-area-inset-bottom) + 12px)); }
+.invoice-modal-overlay, .urg-overlay, #bdayListOverlay, .notif-panel, .suggest-dropdown, .bl-box { overscroll-behavior: contain; }
+.invoice-modal-overlay { padding-top: max(30px, env(safe-area-inset-top)); padding-bottom: max(30px, env(safe-area-inset-bottom)); }
+.bl-box { max-height: 86vh; max-height: 86dvh; }
+.oldest-slide-viewport { touch-action: pan-y; }
+
+/* Notification panel: 340px absolute panel overflowed phones. */
+@media (max-width: 700px) {
+  .notif-panel { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 64px); left: 10px; right: 10px; width: auto; max-height: 70vh; max-height: 70dvh; }
+}
+
+/* ── Job queue on phones: the 4-column card forced sideways scrolling, which
+      hid the status + action buttons off-screen. Stack it instead. ── */
+@media (max-width: 700px) {
+  .pipeline-table:has(#pipelineRowsContainer) { min-width: 0; }
+  .pipeline-table:has(#pipelineRowsContainer) thead { display: none; }
+  #pipelineRowsContainer, #pipelineRowsContainer > tr, #pipelineRowsContainer > tr > td { display: block; width: 100%; box-sizing: border-box; }
+  .job-card-inner, .job-card-inner > tbody { display: block; width: 100% !important; }
+  .job-card-inner > tbody > tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .job-card-inner > tbody > tr > td { display: block; width: auto !important; box-sizing: border-box; min-width: 0; word-break: break-word; }
+  .job-card-inner > tbody > tr > td:nth-child(1) { order: 1; padding-bottom: 4px !important; }
+  .job-card-inner > tbody > tr > td:nth-child(3) { order: 2; padding-bottom: 4px !important; }
+  .job-card-inner > tbody > tr > td:nth-child(2) { order: 3; grid-column: 1 / -1; padding-top: 4px !important; }
+  .job-card-inner > tbody > tr > td:nth-child(4) { order: 4; grid-column: 1 / -1; border-top: 1px dashed #e2e8f0; }
+  body.dark-mode .job-card-inner > tbody > tr > td:nth-child(4) { border-top-color: #334155; }
+}
+
+/* ── Coarse pointer (finger) ───────────────────────────────────────── */
+@media (pointer: coarse) {
+  html { -webkit-tap-highlight-color: rgba(30, 58, 138, .14); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior-y: contain; }
+  /* kills the double-tap-to-zoom delay and accidental page zoom on controls (pinch zoom still works) */
+  button, a, select, summary, label, [onclick], .switch, .slider, .suggest-item, .notif-item, .hc-chip,
+  .admin-tab-btn, .collapsible-header, .oldest-slide-dot, .admin-thumb { touch-action: manipulation; }
+  button, .btn-pill-action, .btn-invoice-link, .slider, .lightbox-tool-btn { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+
+  /* 16px stops iOS focus-zoom on tablets too (the old rule only covered <=700px) */
+  input, select, textarea, .invoice-line-table input, .invoice-line-table select, .date-filter-bar input[type="date"] { font-size: 16px; }
+  input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):not([type=range]):not([type=color]),
+  select { min-height: 44px; }
+  textarea { min-height: 88px; }
+  input[type=checkbox], input[type=radio] { width: 22px; height: 22px; min-height: 0; }
+  .switch input { width: 0; height: 0; min-height: 0; }
+
+  button, .btn-search, .btn-blue, .btn-orange, .btn-report, .btn-logout, .btn-reset-filters, .btn-add-line,
+  .admin-tab-btn, .btn-notif-bell { min-height: 44px; }
+  .btn-logout, .btn-reset-filters, .btn-notif-bell { padding-left: 16px; padding-right: 16px; }
+
+  /* pill actions on each job card */
+  .btn-informed, .btn-sms, .btn-invoice-link, .btn-pill-action, .btn-history-link, .btn-print-link, .btn-notif-view-more {
+    min-height: 40px; padding: 8px 14px; font-size: 12px; margin-top: 8px; }
+  .btn-invoice-link, .btn-print-link { margin-left: 8px; }
+
+  /* history comment actions */
+  .hc-chip { min-height: 36px; padding: 6px 13px; display: inline-flex; align-items: center; }
+  .hc-icon-btn { min-width: 40px; min-height: 40px; font-size: 15px; }
+  .hc-btn { min-height: 40px; padding: 8px 10px; font-size: 12px; }
+  .hc-picker button { min-width: 42px; min-height: 42px; font-size: 22px; }
+  .hc-box-row button { min-height: 40px; padding: 8px 16px; font-size: 13px; }
+  .hc-admin-tools { gap: 2px; }
+
+  .notif-panel-header button { min-height: 36px; padding: 6px 14px; }
+  .notif-item { padding: 14px 12px; }
+  .suggest-item { padding: 13px 12px; font-size: 15px; }
+  .suggest-dropdown { max-height: 40vh; max-height: 40dvh; }
+  .collapsible-header, .reg-more-options summary { min-height: 48px; }
+  .toast-close { padding: 10px 8px; margin: -6px -4px -6px 0; font-size: 16px; }
+  .invoice-line-remove { padding: 10px 14px; font-size: 18px; }
+  .admin-thumb { width: 64px; height: 64px; }
+
+  /* toggle: 48x28 with a bigger invisible hit area */
+  .switch { width: 48px; height: 28px; }
+  .slider:before { height: 22px; width: 22px; left: 3px; bottom: 3px; }
+  input:checked + .slider:before { transform: translateX(20px); }
+  .slider::after { content: ""; position: absolute; inset: -8px -6px; }
+  .switch-container { gap: 10px; font-size: 12px; margin-top: 8px; }
+
+  /* oldest-jobs slideshow */
+  .oldest-slide-nav { gap: 10px; }
+  .oldest-slide-nav button { width: 44px; height: 44px; font-size: 20px; }
+  .oldest-slide-dot { position: relative; width: 9px; height: 9px; }
+  .oldest-slide-dot::after { content: ""; position: absolute; inset: -12px -5px; }
+
+  /* photo lightbox */
+  .lightbox-close { top: max(10px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); width: 48px; height: 48px;
+                    display: flex; align-items: center; justify-content: center; font-size: 38px; background: rgba(0,0,0,.35); border-radius: 50%; }
+  .lightbox-tool-btn { width: 48px; height: 48px; font-size: 19px; }
+  .lightbox-zoom-pct { min-width: 44px; }
+  .lightbox-content { max-width: 96%; max-height: 80%; }
+
+  /* press feedback replaces hover (hover is disabled on touch) */
+  button:active, .btn-pill-action:active, .btn-invoice-link:active, .admin-tab-btn:active,
+  .hc-chip:active, .hc-icon-btn:active, .hc-btn:active, .collapsible-header:active { opacity: .78; transform: scale(.97); }
+  .job-row-selectable:active { background-color: #eff6ff; }
+  body.dark-mode .job-row-selectable:active { background-color: #1e3a5f; }
+  .suggest-item:active, .notif-item:active { background: #dbeafe; }
+  body.dark-mode .suggest-item:active, body.dark-mode .notif-item:active { background: #334155; }
+  button, .btn-pill-action, .btn-invoice-link, .admin-tab-btn { transition: transform .08s ease, opacity .08s ease, background-color .15s; }
+
+  /* big horizontally-scrolling areas: momentum + no chain-scroll to the page */
+  .table-responsive-wrapper, .admin-tab-nav { overscroll-behavior-x: contain; scroll-snap-type: none; }
+}
+@media (hover: none) { .job-row-selectable { -webkit-user-select: none; user-select: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+</style>
+
+<script>
+/* ══════════════════ TOUCH LAYER JS (added) ══════════════════ */
+(function () {
+  'use strict';
+
+  /* 1. Oldest-jobs slideshow: swipe left/right to change slide. */
+  (function () {
+    var box = document.getElementById('oldestJobsSlideshow');
+    if (!box) return;
+    var sx = 0, sy = 0, st = 0, tracking = false, resumeTimer = null;
+    box.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); tracking = true;
+    }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (!tracking) return; tracking = false;
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5 || Date.now() - st > 700) return;
+      if (typeof stepOldestJobsSlide === 'function') stepOldestJobsSlide(dx < 0 ? 1 : -1);
+      // give the reader time before autoplay moves on again
+      oldestJobsAutoplayPaused = true; clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () { oldestJobsAutoplayPaused = false; }, 8000);
+    }, { passive: true });
+  })();
+
+  /* 2. Photo lightbox: double-tap to zoom in/out (dblclick is unreliable on touch
+        when touch-action is none). Pinch + pan already existed. */
+  (function () {
+    var img = document.getElementById('adminLightboxTargetImg');
+    if (!img || typeof applyAdminLightboxTransform !== 'function') return;
+    var lastTap = 0, lastX = 0, lastY = 0, downX = 0, downY = 0, moved = false;
+    img.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 1) { downX = e.touches[0].clientX; downY = e.touches[0].clientY; moved = false; }
+      else moved = true;
+    }, { passive: true });
+    img.addEventListener('touchmove', function (e) {
+      if (e.touches.length === 1 && Math.hypot(e.touches[0].clientX - downX, e.touches[0].clientY - downY) > 10) moved = true;
+    }, { passive: true });
+    img.addEventListener('touchend', function (e) {
+      if (moved || e.touches.length || e.changedTouches.length !== 1) return;
+      var t = e.changedTouches[0], now = Date.now();
+      if (now - lastTap < 320 && Math.hypot(t.clientX - lastX, t.clientY - lastY) < 30) {
+        lastTap = 0;
+        if (adminLightboxScale > 1 || adminLightboxX !== 0 || adminLightboxY !== 0) resetAdminLightboxTransform();
+        else { adminLightboxScale = 2.5; applyAdminLightboxTransform(); }
+      } else { lastTap = now; lastX = t.clientX; lastY = t.clientY; }
+    });
+  })();
+})();
+</script>
 </body>
 </html>

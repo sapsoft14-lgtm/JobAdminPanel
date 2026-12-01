@@ -337,6 +337,19 @@
         body.dark-mode .informed-opt { background:#0f172a; border-color:#334155; color:#e2e8f0; }
         body.dark-mode .informed-opt.selected { border-color:#22d3ee; background:#083344; }
         #informedModalNumbers a { color:#0891b2; font-weight:700; text-decoration:none; }
+        /* v11.14: pipeline pagination */
+        .pipeline-pager { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin:8px 0; font-size:13px; }
+        .pipeline-pager:empty { display:none; }
+        .pager-info { color:#64748b; font-weight:600; }
+        .pager-btns { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+        .pager-btn { min-width:34px; height:34px; padding:0 10px; border:1px solid #d5dbe8; background:#fff; color:#334155; border-radius:8px; font-weight:700; cursor:pointer; font-size:13px; }
+        .pager-btn.active { background:#4f46e5; border-color:#4f46e5; color:#fff; cursor:default; }
+        .pager-btn:disabled { opacity:.4; cursor:not-allowed; }
+        .pager-btn.active:disabled { opacity:1; }
+        .pager-gap { color:#94a3b8; padding:0 2px; }
+        body.dark-mode .pager-btn { background:#121a30; border-color:#26314f; color:#e2e8f0; }
+        body.dark-mode .pager-btn.active { background:#4f46e5; border-color:#4f46e5; color:#fff; }
+        body.dark-mode .pager-info { color:#9aa6c4; }
         .invoice-modal-box { background: white; border-radius: 10px; width: 100%; max-width: 780px; padding: 22px; box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
         body.dark-mode .invoice-modal-box { background: #1e293b; color: #e2e8f0; }
         .invoice-modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
@@ -1047,13 +1060,15 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
             <button class="btn-reset-filters" onclick="resetAllFilters()" title="Clear all filters">✕ Reset Filters</button>
         </div>
 
-        <div class="table-responsive-wrapper">
+        <div class="pipeline-pager" id="pipelinePagerTop"></div>
+        <div class="table-responsive-wrapper" id="pipelineTableWrap">
             <table class="pipeline-table">
                 <thead><tr><th>Job Card Details</th><th>Workspace Target</th><th>Handler</th><th>Status / Actions</th></tr></thead>
                 <tbody id="pipelineRowsContainer">
                     </tbody>
             </table>
         </div>
+        <div class="pipeline-pager" id="pipelinePagerBottom"></div>
     </div>
 </div>
 
@@ -2353,6 +2368,35 @@ function createJitteredPoller(fn, baseMs, jitterMs) {
         renderPipelineTable();
     }
 
+    // ── v11.14: pipeline pagination (50 jobs per page by default) ──────────
+    const PIPELINE_PAGE_SIZE = 50;
+    let pipelinePage = 1;
+    let pipelineFilterSig = '';
+
+    function goPipelinePage(p) {
+        pipelinePage = p;
+        renderPipelineTable();
+        const wrap = document.getElementById('pipelineTableWrap');
+        if (wrap) wrap.scrollIntoView({ block: 'start' });
+    }
+    function buildPipelinePager(total, page, pages) {
+        if (total <= PIPELINE_PAGE_SIZE) return total > 0 ? `<div class="pager-info">Showing all ${total} job${total === 1 ? '' : 's'}</div>` : '';
+        const from = (page - 1) * PIPELINE_PAGE_SIZE + 1;
+        const to = Math.min(page * PIPELINE_PAGE_SIZE, total);
+        const nums = [];
+        for (let i = 1; i <= pages; i++) {
+            if (i === 1 || i === pages || Math.abs(i - page) <= 2) nums.push(i);
+            else if (nums[nums.length - 1] !== '…') nums.push('…');
+        }
+        const btn = (n) => `<button type="button" class="pager-btn ${n === page ? 'active' : ''}" onclick="goPipelinePage(${n})" ${n === page ? 'disabled' : ''}>${n}</button>`;
+        return `<div class="pager-info">Showing ${from}–${to} of ${total} jobs · Page ${page} of ${pages}</div>
+            <div class="pager-btns">
+                <button type="button" class="pager-btn" onclick="goPipelinePage(${page - 1})" ${page <= 1 ? 'disabled' : ''}>‹ Prev</button>
+                ${nums.map(n => n === '…' ? '<span class="pager-gap">…</span>' : btn(n)).join('')}
+                <button type="button" class="pager-btn" onclick="goPipelinePage(${page + 1})" ${page >= pages ? 'disabled' : ''}>Next ›</button>
+            </div>`;
+    }
+
     function renderPipelineTable() {
         const sJob = document.getElementById('fJobNum').value.trim();
         const sQuick = document.getElementById('fQuickSearch').value.trim().toLowerCase();
@@ -2480,7 +2524,18 @@ function createJitteredPoller(fn, baseMs, jitterMs) {
             }
         });
 
-        matchingJobsList.forEach(job => {
+        // Pagination: any filter/sort change returns to page 1; background refreshes keep the page.
+        const filterSig = [sJob, sQuick, sItemType, sWork, sTech, sStat, sHandover, sSort, sDateFrom, sDateTo, sHandoverDateFrom, sHandoverDateTo].join('|');
+        if (filterSig !== pipelineFilterSig) { pipelineFilterSig = filterSig; pipelinePage = 1; }
+        const totalPages = Math.max(1, Math.ceil(matchingJobsList.length / PIPELINE_PAGE_SIZE));
+        if (pipelinePage > totalPages) pipelinePage = totalPages;
+        if (pipelinePage < 1) pipelinePage = 1;
+        const pageJobs = matchingJobsList.slice((pipelinePage - 1) * PIPELINE_PAGE_SIZE, pipelinePage * PIPELINE_PAGE_SIZE);
+        const pagerHtml = buildPipelinePager(matchingJobsList.length, pipelinePage, totalPages);
+        document.getElementById('pipelinePagerTop').innerHTML = pagerHtml;
+        document.getElementById('pipelinePagerBottom').innerHTML = pagerHtml;
+
+        pageJobs.forEach(job => {
             const isHistoryOpen = (openAdminHistoryTracker === job.jobNum) ? "block" : "none";
             const tr = document.createElement('tr');
             tr.dataset.jobnum = job.jobNum;

@@ -1116,6 +1116,16 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
             <button onclick="cbOpenModal('Quotation')" style="background:#6d28d9; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer;">📝 Quotation</button>
             <button onclick="cbPrintStatement()" style="background:#ea580c; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer;">🖨️ All Invoices Statement</button>
         </div>
+        <div class="controls-bar" style="border-radius:0; border-top:none; margin-bottom:0;">
+            <input type="text" id="cbDocSearch" placeholder="🔍 Search quotation / bill / invoice # , job #, status, notes…" oninput="cbRenderFiltered()" autocomplete="off">
+            <select id="cbTypeFilter" onchange="cbRenderFiltered()" title="Document type">
+                <option value="ALL">All Documents</option>
+                <option value="Quotation">📝 Quotations only</option>
+                <option value="Custom Bill">🧾 Custom Bills only</option>
+                <option value="Job Invoice">🔧 Job Invoices only</option>
+            </select>
+            <button type="button" onclick="cbClearDocSearch()" style="background:#dc2626; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; font-weight:bold;">✕ Clear</button>
+        </div>
         <div id="cbSummary" style="font-size:12px; color:#64748b; padding:8px 2px;">Pick a customer to see every job invoice, custom bill and quotation.</div>
         <div class="table-responsive-wrapper"><table class="pipeline-table">
             <thead><tr><th>Document</th><th>Type</th><th>Amounts</th><th>Status</th><th>Actions</th></tr></thead>
@@ -5276,17 +5286,54 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
             ...jobInvs.map(i => ({ kind: 'job', date: i.createdDate, label: '#' + i.invoiceNum, type: 'Job Invoice', sub: 'Job #' + i.jobNum, total: i.total, paid: i.amountPaid, bal: i.balance, status: i.paymentStatus, ref: i })),
             ...cbBills.map(b => ({ kind: 'custom', date: b.createdDate, label: b.docNumber, type: b.docType === 'Quotation' ? 'Quotation' : 'Custom Bill', sub: b.docType === 'Quotation' && b.validUntil ? 'Valid until ' + b.validUntil : '', total: b.total, paid: b.amountPaid, bal: b.balance, status: b.docType === 'Quotation' ? (b.status || 'Open') : b.paymentStatus, ref: b }))
         ].sort((a, b) => new Date(b.date) - new Date(a.date));
+        window._cbRows = rows; // full list; onclick handlers index into this
+        cbRenderFiltered();
+    }
+
+    // strips spaces/dashes/symbols so "qt 12", "QT-12" and "qt12" all compare equal
+    const cbCompact = s => String(s === null || s === undefined ? '' : s).toLowerCase().replace(/[^a-z0-9]/g, '');
+
+    function cbRowMatches(r, q, typeFilter) {
+        if (typeFilter !== 'ALL' && r.type !== typeFilter) return false;
+        if (!q) return true;
+        const ref = r.ref || {};
+        const haystack = [
+            r.label, r.type, r.sub, r.status,
+            ref.docNumber, ref.invoiceNum, ref.jobNum, ref.notes,
+            ref.customerName, ref.mobile, r.total,
+            Number(r.total || 0).toFixed(2)
+        ].map(cbCompact).join('|');
+        return haystack.includes(q);
+    }
+
+    function cbRenderFiltered() {
+        const rows = window._cbRows || [];
+        if (!cbCustomer) return;
+        const q = cbCompact((document.getElementById('cbDocSearch') || {}).value);
+        const typeFilter = (document.getElementById('cbTypeFilter') || {}).value || 'ALL';
+        const filtering = !!q || typeFilter !== 'ALL';
+
         const billed = rows.filter(r => r.type !== 'Quotation');
-        document.getElementById('cbSummary').innerHTML = `<strong>${esc_(cbCustomer.name)}</strong> — ${esc_(cbCustomer.mobile)} &nbsp;|&nbsp; ${billed.length} invoice(s) · Billed <strong>${cbMoney(billed.reduce((s, r) => s + Number(r.total || 0), 0))}</strong> · Outstanding <strong>${cbMoney(billed.reduce((s, r) => s + Number(r.bal || 0), 0))}</strong> &nbsp;|&nbsp; ${rows.length - billed.length} quotation(s)`;
-        window._cbRows = rows;
-        document.getElementById('cbRows').innerHTML = rows.length ? rows.map((r, i) => `<tr>
+        const matchCount = rows.filter(r => cbRowMatches(r, q, typeFilter)).length;
+        document.getElementById('cbSummary').innerHTML = `<strong>${esc_(cbCustomer.name)}</strong> — ${esc_(cbCustomer.mobile)} &nbsp;|&nbsp; ${billed.length} invoice(s) · Billed <strong>${cbMoney(billed.reduce((s, r) => s + Number(r.total || 0), 0))}</strong> · Outstanding <strong>${cbMoney(billed.reduce((s, r) => s + Number(r.bal || 0), 0))}</strong> &nbsp;|&nbsp; ${rows.length - billed.length} quotation(s)`
+            + (filtering ? ` &nbsp;|&nbsp; <span style="color:#7c3aed; font-weight:700;">🔎 ${matchCount} match${matchCount === 1 ? '' : 'es'}</span>` : '');
+
+        const html = rows.map((r, i) => !cbRowMatches(r, q, typeFilter) ? '' : `<tr>
             <td><strong>${esc_(r.label)}</strong><br><span style="font-size:11px; color:#64748b;">${new Date(r.date).toLocaleString()}</span></td>
             <td>${r.type}<br><span style="font-size:11px; color:#64748b;">${esc_(r.sub)}</span></td>
             <td>Total: <strong>${cbMoney(r.total)}</strong>${r.type === 'Quotation' ? '' : `<br><span style="font-size:11px; color:#64748b;">Paid: ${cbMoney(r.paid)} | Bal: ${cbMoney(r.bal)}</span>`}</td>
             <td><span class="invoice-status-tag invoice-status-${esc_(r.status)}">${esc_(r.status)}</span></td>
             <td><a class="history-link" style="color:#1e3a8a;" onclick="cbPrintRow(${i})">🖨️ Print</a>${r.type !== 'Quotation' ? ` &nbsp;<a class="history-link" style="color:#6d28d9;" onclick="cbToQuotation(${i})">📝 To Quotation</a>` : ''}
-            ${r.kind === 'custom' ? ` &nbsp;<a class="history-link" onclick="cbEditRow(${i})">✏️ Edit</a>${r.type === 'Quotation' ? ` &nbsp;<a class="history-link" style="color:#059669;" onclick="cbConvert(${i})">➡️ To Invoice</a>` : ''}${isCurrentUserSuperAdmin ? ` &nbsp;<a class="history-link" style="color:#dc2626;" onclick="cbDelete(${i})">🗑️</a>` : ''}` : ''}</td></tr>`).join('')
-            : '<tr><td colspan="5" style="padding:16px; text-align:center; color:#94a3b8;">No invoices or quotations for this customer yet.</td></tr>';
+            ${r.kind === 'custom' ? ` &nbsp;<a class="history-link" onclick="cbEditRow(${i})">✏️ Edit</a>${r.type === 'Quotation' ? ` &nbsp;<a class="history-link" style="color:#059669;" onclick="cbConvert(${i})">➡️ To Invoice</a>` : ''}${isCurrentUserSuperAdmin ? ` &nbsp;<a class="history-link" style="color:#dc2626;" onclick="cbDelete(${i})">🗑️</a>` : ''}` : ''}</td></tr>`).join('');
+
+        document.getElementById('cbRows').innerHTML = html
+            || `<tr><td colspan="5" style="padding:16px; text-align:center; color:#94a3b8;">${filtering ? 'No documents match your search.' : 'No invoices or quotations for this customer yet.'}</td></tr>`;
+    }
+
+    function cbClearDocSearch() {
+        document.getElementById('cbDocSearch').value = '';
+        document.getElementById('cbTypeFilter').value = 'ALL';
+        cbRenderFiltered();
     }
     function cbToPrintable(r) {
         if (r.kind === 'job') return Object.assign({}, r.ref, { customerName: r.ref.customerName, mobile: r.ref.mobile });

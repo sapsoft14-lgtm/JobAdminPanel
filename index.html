@@ -2688,6 +2688,7 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
             body: JSON.stringify({
                 action: "toggleHandoverStatus",
                 jobNum: jobNum,
+                requester: currentUsername,
                 isHandedOver: isChecked
             })
         })
@@ -2743,7 +2744,7 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
         fetch(WEB_APP_URL, {
             method: 'POST',
             body: JSON.stringify({
-                action: "markCustomerInformed", jobNum: jobNum, tech: techLabel,
+                action: "markCustomerInformed", jobNum: jobNum, tech: techLabel, requester: currentUsername,
                 outcome: informedModalOutcome, note: document.getElementById('informedNote').value.trim()
             })
         })
@@ -2787,7 +2788,7 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
 
         fetch(WEB_APP_URL, {
             method: 'POST',
-            body: JSON.stringify({ action: "sendManualStatusSms", jobNum: jobNum, requester: techLabel })
+            body: JSON.stringify({ action: "sendManualStatusSms", jobNum: jobNum, requester: currentUsername })
         })
         .then(res => res.json())
         .then(data => {
@@ -3498,8 +3499,8 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
         }
 
         const requestBody = isBulk
-            ? { action: "registerJobsBulk", mobile, mobile2, customerName, items: allItems }
-            : Object.assign({ action: "registerJob" }, formSnapshot);
+            ? { action: "registerJobsBulk", requester: currentUsername, mobile, mobile2, customerName, items: allItems }
+            : Object.assign({ action: "registerJob", requester: currentUsername }, formSnapshot);
 
 fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
 .then(res => res.json()).then(data => { 
@@ -4812,6 +4813,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
 
         const payload = {
             action: 'saveInvoice',
+            requester: currentUsername,
             jobNum: currentInvoiceJobNum,
             lineItems: calc.items,
             warrantyPeriod: document.getElementById('invWarrantyPeriod').value,
@@ -5253,7 +5255,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
     function cbSaveCustomer() {
         const name = document.getElementById('cbNewName').value.trim(), mobile = document.getElementById('cbNewMobile').value.trim();
         if (!name || cbNorm(mobile).length < 9) { showToast('Enter a name and a valid mobile number.', 'error'); return; }
-        fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action: 'saveCustomer', name, mobile }) }).then(r => r.json()).then(d => {
+        fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action: 'saveCustomer', requester: currentUsername, name, mobile }) }).then(r => r.json()).then(d => {
             if (!d.success) { showToast(d.error || 'Could not save customer (run the SQL migration?).', 'error'); return; }
             cbSaved = cbSaved.filter(c => cbNorm(c.mobile) !== cbNorm(d.customer.mobile)).concat(d.customer);
             cbCustomer = { name: d.customer.name, mobile: d.customer.mobile };
@@ -5421,7 +5423,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
     function cbSave(print) {
         const c = cbRecalc(); if (!c.items.length) { showToast('Add at least one line item.', 'error'); return; }
         const q = cbDocType === 'Quotation';
-        const payload = { action: 'saveCustomBill', id: cbEditId, docType: cbDocType, customerName: document.getElementById('cbEditName').value.trim(), mobile: document.getElementById('cbEditMobile').value.trim(), invoiceDate: document.getElementById('cbDate').value,
+        const payload = { action: 'saveCustomBill', requester: currentUsername, id: cbEditId, docType: cbDocType, customerName: document.getElementById('cbEditName').value.trim(), mobile: document.getElementById('cbEditMobile').value.trim(), invoiceDate: document.getElementById('cbDate').value,
             lineItems: c.items, hideOutstanding: !q && document.getElementById('cbHideOut').checked, amountPaid: q ? 0 : c.paid, paymentMethod: document.getElementById('cbMethod').value,
             validUntil: document.getElementById('cbValid').value, warrantyPeriod: document.getElementById('cbWarPeriod').value, warrantyNote: document.getElementById('cbWarNote').value.trim(), warrantySerial: document.getElementById('cbWarSerial').value.trim(), notes: document.getElementById('cbNotes').value.trim(),
             createdBy: (document.getElementById('loggedInTechName') || {}).innerText || 'Admin' };

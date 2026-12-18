@@ -654,7 +654,101 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
         @keyframes sapSweep { 0% { left: -40px; } 60%, 100% { left: calc(100% + 20px); } }
         .session-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
 </style>
-</head>
+<style>
+#festivalArt{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999}
+#festivalArt span{position:absolute;top:0;animation:festDrift 13s linear infinite;opacity:.68;font:18px system-ui;text-shadow:0 1px 3px #33415566}
+@keyframes festDrift{from{transform:translateY(-40px) rotate(-12deg)}to{transform:translateY(105vh) rotate(14deg)}}
+@media(prefers-reduced-motion:reduce){#festivalArt span{animation:none;top:8px}}
+@media print{#festivalArt{display:none}}
+.festChoice{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0;border:1px solid #94a3b866;border-radius:10px;font:600 14px system-ui;cursor:pointer}
+.festChoice input{width:19px!important;height:19px;accent-color:#0d9488}
+.phoneNote{display:none;background:transparent;border:0;padding:0;margin:3px 0 0;font:500 11px/1.35 system-ui;color:#b91c1c}
+.dark-mode .phoneNote{color:#fda4af}
+div:has(>#mobile.phoneBad:focus:invalid)+.phoneNote,input.phoneBad:focus:invalid+.phoneNote{display:block}
+#pipelineView .metric-card[role=button]{cursor:pointer}
+#pipelineView .metric-card[role=button]:is(:focus-visible,:hover,[aria-pressed=true]){outline:2px solid #1e40af;outline-offset:2px}
+body.dark-mode #pipelineView .metric-card[role=button]:is(:focus-visible,:hover,[aria-pressed=true]){outline-color:#e0e7ff}
+</style>
+<script>
+const sapFest = (()=>{
+ let key='',timer;
+ const dates=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Colombo',year:'numeric',month:'2-digit',day:'2-digit'});
+ function theme(y,d){
+  if(d>=1231||d<=103)return ['New Year','✦','🎆','✧'];
+  if(d>=1201&&d<=1230)return ['Christmas','❄','✧','❅'];
+  if(d===204)return ['Independence Day','🇱🇰','✦'];
+  if(d>=412&&d<=415)return ['Sinhala and Tamil New Year','☀️','🌺'];
+  // Annual Sri Lankan Poya calendar, MMDD
+  const [vesak,poson]=({2026:[501,629],2027:[519,618]})[y]||[];
+  if(d===vesak||d===vesak+1)return ['Vesak','🏮','✧'];
+  if(d===poson)return ['Poson','🪷','☸'];
+  return [];
+ }
+ function render(){
+  clearTimeout(timer);
+  document.getElementById('festivalArt')?.remove();
+  if(!key)return;
+  timer=setTimeout(render,60000-Date.now()%60000);
+  const p=Object.fromEntries(dates.formatToParts(new Date()).map(a=>[a.type,a.value]));
+  const [name,...icons]=theme(p.year,Number(p.month+p.day));
+  const enabled=document.getElementById('festEnabled').checked;
+  document.getElementById('festStatus').textContent=enabled?(name||'Automatic'):'Off';
+  if(!name||!enabled)return;
+  const layer=document.createElement('div');
+  layer.id='festivalArt';layer.setAttribute('aria-hidden','true');
+  const colors=name==='Christmas'?['#73b8df','#e6ad39','#b0d8fa']:['#da9430','#dc6657','#159c86'];
+  for(let i=0;i<14;i++){
+   const s=document.createElement('span');
+   s.textContent=icons[i%icons.length];
+   s.style.cssText='left:'+(1+i*7)+'%;color:'+colors[i%3]+';animation-duration:'+(12+i%5)+'s;animation-delay:-'+((i*7.37)%(12+i%5))+'s';
+   layer.append(s);
+  }
+  document.body.append(layer);
+ }
+ function login(user){
+  key=user?'sap.fest.Admin.'+String(user).trim().toLowerCase():'';
+  const box=document.getElementById('festEnabled');
+  box.checked=true;
+  try{box.checked=localStorage.getItem(key)!=='off'}catch{}
+  box.onchange=()=>{try{localStorage.setItem(key,box.checked?'on':'off')}catch{}render()};
+  render();
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+ return {login,theme};
+})();
+</script><script>
+function sapPhones(...ids){
+ for(const id of ids){
+  const f=document.getElementById(id);
+  if(!f.checkValidity()){f.focus();return false}
+ }
+ return true;
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ for(const id of ['mobile','mobile2','oMobile','oMobile2','invCustMobile','cbNewMobile','cbEditMobile']){
+  const f=document.getElementById(id);
+  f.inputMode='numeric';f.pattern='[0-9]{10}';
+  if(id==='cbNewMobile')f.required=true;
+  const note=document.createElement('small');
+  note.id=id+'Warning';note.className='phoneNote';note.setAttribute('role','alert');
+  note.textContent='Enter exactly 10 digits, e.g. 0771234567.';
+  f.setAttribute('aria-describedby',note.id);
+  if(id==='mobile'){
+   f.parentElement.after(note);
+  }else f.after(note);
+  f.addEventListener('input',()=>f.classList.toggle('phoneBad',!f.validity.valid));
+  f.addEventListener('blur',()=>f.classList.remove('phoneBad'));
+  f.addEventListener('invalid',event=>{
+   event.preventDefault();
+   if(!f.form||f.form.querySelector('input:invalid,select:invalid,textarea:invalid')===f){
+    f.focus();
+    f.classList.add('phoneBad');
+   }
+  });
+  f.form?.addEventListener('reset',()=>f.classList.remove('phoneBad'));
+ }
+});
+</script></head>
 <body>
 
 <!-- ── Toast notification stack (non-blocking success/error messages) ─── -->
@@ -727,6 +821,7 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
 <div class="invoice-modal-overlay" id="profileModalOverlayA">
     <div class="profile-modal-box" onclick="event.stopPropagation()">
         <div class="invoice-modal-header"><h2>👤 Profile Settings</h2><span class="invoice-close-x" onclick="closeProfileModalA()">×</span></div>
+        <label class="festChoice"><input id="festEnabled" type="checkbox">Seasonal effects <small id="festStatus"></small></label>
 
         <div class="profile-pic-row-a">
             <div class="profile-pic-preview-a" id="profilePicPreviewWrapA">
@@ -1944,6 +2039,7 @@ function createJitteredPoller(fn, baseMs, jitterMs) {
     // ─────────────────────────────────────────────────────────────────────
 
     function lookupReturningCustomer() {
+        if(!sapPhones('mobile')) return;
         const mobileInput = document.getElementById('mobile').value.trim();
         const toast = document.getElementById('lookupAlert');
         if(!mobileInput) { toast.style.display = "block"; toast.style.color = "#b91c1c"; toast.innerText = "Please enter a mobile number first."; return; }
@@ -2421,6 +2517,9 @@ function createJitteredPoller(fn, baseMs, jitterMs) {
         const sWork = document.getElementById('fWorkshop').value; 
         const sTech = document.getElementById('fTech').value; 
         const sStat = document.getElementById('fStatus').value;
+        document.querySelectorAll('#pipelineView [data-status-choice]').forEach(card=>{
+            card.setAttribute('aria-pressed',String(card.dataset.statusChoice===sStat));
+        });
         const sHandover = document.getElementById('fHandoverView').value;
         const sSort = document.getElementById('fSortOrder').value;
         const sDateFrom = document.getElementById('fDateFrom').value;
@@ -2445,7 +2544,7 @@ function createJitteredPoller(fn, baseMs, jitterMs) {
         const wantsHandoverDateFilter = (hFromMs !== null || hToMs !== null);
 
         // Track only jobs that clear all active matching filters
-        let matchingJobsList = [];
+        let matchingJobsList = [], statusCandidates = [];
 
         jobsCacheArray.forEach(job => {
             if(sJob && !job.jobNum.toString().includes(sJob)) return;
@@ -2463,7 +2562,7 @@ function createJitteredPoller(fn, baseMs, jitterMs) {
             if(sItemType !== "ALL" && job.itemType !== sItemType) return;
             if(sWork !== "ALL" && !(sWork === "UNASSIGNED" ? !(job.workshop && job.workshop.trim()) : job.workshop === sWork)) return;
             if(sTech !== "ALL" && !(sTech === "UNASSIGNED" ? !(job.tech && job.tech.trim()) : job.tech === sTech)) return;
-            if(sStat !== "ALL" && job.status !== sStat) return;
+            
             
             // The HIDE rule is skipped when a handover-date filter is active,
             // since that filter (below) already restricts results to
@@ -2497,7 +2596,7 @@ function createJitteredPoller(fn, baseMs, jitterMs) {
             }
 
             // Job passed all filters -> register to array list
-            matchingJobsList.push(job);
+            statusCandidates.push(job); if(sStat !== "ALL" && job.status !== sStat) return; matchingJobsList.push(job);
         });
 
         // ── Sort order ───────────────────────────────────────────────────
@@ -2619,12 +2718,13 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
                     <div class="history-inline-panel" id="history-panel-${job.jobNum}" style="display: ${isHistoryOpen};" onclick="event.stopPropagation()"></div>
                 </td>
             `;
+            window.addReprintPick(tr,job);
             container.appendChild(tr);
             if(openAdminHistoryTracker === job.jobNum) renderAdminHistoryLogsContent(job.jobNum);
         });
 
         // Instantly update the metrics cards with filtered dataset criteria
-        calculateFilteredCounters(matchingJobsList);
+        calculateFilteredCounters(statusCandidates);
         renderWorkshopChart(matchingJobsList);
         renderTechChart(matchingJobsList);
         renderOldestJobsSlideshow(matchingJobsList);
@@ -3453,6 +3553,7 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
 
     document.getElementById('registrationForm').addEventListener('submit', function(e) {
         e.preventDefault();
+        if(!sapPhones('mobile','mobile2')) return;
         const mobile = document.getElementById('mobile').value.trim();
         const mobile2 = document.getElementById('mobile2').value.trim();
         const customerName = document.getElementById('customerName').value.trim();
@@ -4025,7 +4126,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
     // Copy + Office Copy (+ optional Diagnostic page) per item, one after
     // another, so the front desk gets the whole stack in a single print
     // action instead of clicking "print" once per item.
-    function buildBulkJobCardHtml(jobs) {
+    function buildBulkJobCardHtml(jobs, pages=[true,true,true]) {
         const esc = (s) => (s || '').toString().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         const termsListHtml = (COMPANY_INFO.terms || [])
             .map(line => `<li>${esc(line)}</li>`)
@@ -4035,7 +4136,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
             const customerCopyMarkup = buildCardSheetMarkup(job, 'Customer Copy', esc, termsListHtml);
             const officeCopyMarkup = buildCardSheetMarkup(job, 'Office Copy', esc, termsListHtml);
             const diagnosticPageMarkup = job.includeDiagnosticPage ? buildDiagnosticPageMarkup(job, esc) : '';
-            return customerCopyMarkup + officeCopyMarkup + diagnosticPageMarkup;
+            return [customerCopyMarkup,officeCopyMarkup,diagnosticPageMarkup].filter((_,i)=>pages[i]).join('');
         }).join('');
 
         // Same print stylesheet as the single-job card (buildJobCardHtml) —
@@ -4125,11 +4226,11 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
 </html>`;
     }
 
-    function openBulkCardPrintWindow(jobs, existingWin) {
+    function openBulkCardPrintWindow(jobs, existingWin, pages) {
         const printWin = existingWin || window.open('', '_blank', 'width=620,height=880');
         if (!printWin) { showToast('Pop-up blocked. Please allow pop-ups to print the job cards.', 'error', 6000); return; }
         printWin.document.open();
-        printWin.document.write(buildBulkJobCardHtml(jobs));
+        printWin.document.write(buildBulkJobCardHtml(jobs,pages));
         printWin.document.close();
     }
 
@@ -4188,6 +4289,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
 
     document.getElementById('overrideForm').addEventListener('submit', function(e) {
         e.preventDefault();
+        if(!sapPhones('oMobile','oMobile2')) return;
 
         // ── Show "executing" animation on the Execute Force Override button ──
         const execBtn = document.getElementById('executeOverrideBtn');
@@ -4822,6 +4924,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
     }
 
     function saveInvoiceSubmit(printAfter) {
+        if(!sapPhones('invCustMobile')) return;
         const calc = recalcInvoiceTotals();
         if (calc.items.length === 0) { showToast('Add at least one line item first.', 'error'); return; }
 
@@ -5272,6 +5375,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
         document.getElementById('cbCustModal').style.display = 'flex';
     }
     function cbSaveCustomer() {
+        if(!sapPhones('cbNewMobile')) return;
         const name = document.getElementById('cbNewName').value.trim(), mobile = document.getElementById('cbNewMobile').value.trim();
         if (!name || cbNorm(mobile).length < 9) { showToast('Enter a name and a valid mobile number.', 'error'); return; }
         fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action: 'saveCustomer', requester: currentUsername, name, mobile }) }).then(r => r.json()).then(d => {
@@ -5440,6 +5544,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
     function cbCloseModal() { document.getElementById('cbModalOverlay').style.display = 'none'; }
     function cbEditRow(i) { const b = window._cbRows[i].ref; cbOpenModal(b.docType, b); }
     function cbSave(print) {
+        if(!sapPhones('cbEditMobile')) return;
         const c = cbRecalc(); if (!c.items.length) { showToast('Add at least one line item.', 'error'); return; }
         const q = cbDocType === 'Quotation';
         const payload = { action: 'saveCustomBill', requester: currentUsername, id: cbEditId, docType: cbDocType, customerName: document.getElementById('cbEditName').value.trim(), mobile: document.getElementById('cbEditMobile').value.trim(), invoiceDate: document.getElementById('cbDate').value,
@@ -5563,6 +5668,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
 
     function grantAccess(techName, username, role, profilePicUrl) {
         currentUsername = username || '';
+        sapFest.login(currentUsername || techName);
         currentUserRole = role || '';
         isCurrentUserSuperAdmin = (currentUserRole || '').trim().toLowerCase() === 'super admin';
         currentProfilePicUrlA = profilePicUrl || '';
@@ -7521,5 +7627,184 @@ body.dark-mode .pipeline-table td { border-bottom-color:#1d2744; }
 body.dark-mode ::-webkit-scrollbar-thumb { background:#2f3b63; background-clip:content-box; }
 @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
 </style>
-</body>
+<script>
+(()=>{
+ const by=id=>document.getElementById(id);
+ const status=by('fStatus');
+ const choices={mTotal:'ALL',mPending:'Pending',mPendingQuotation:'Pending for Quotation',mOngoing:'Ongoing',mWarrantyPending:'Warranty Pending',mCustomerHold:'Customer Hold',mCompleted:'Completed',mCantRepair:'Cant Repair',mReturned:'Returned',mWarrantyClaimed:'Warranty Claimed'};
+ const queue=by('pipelineTableWrap');
+ queue.tabIndex=-1;
+ function showQueue(){
+  queue.focus({preventScroll:true});
+  queue.scrollIntoView({block:'start'});
+ }
+ for(const [id,value] of Object.entries(choices)){
+  const card=by(id).closest('.metric-card');
+  card.dataset.statusChoice=value;
+  card.tabIndex=0;
+  card.setAttribute('role','button');
+  card.setAttribute('aria-pressed',String(value===status.value));
+  card.title=value==='ALL'?'Clear status filter':'Filter by '+value+' · Select again to clear';
+  card.addEventListener('click',()=>{
+   status.value=status.value===value?'ALL':value;
+   renderPipelineTable();
+   showQueue();
+  });
+  card.addEventListener('keydown',e=>{
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)card.click()}
+  });
+ }
+ const shortcuts={j:['mobile','Job entry'],k:['fQuickSearch','Search jobs'],n:['fJobNum','Search job number'],u:['oJobNum','Edit job'],q:['pipelineTableWrap','Job queue']};
+ for(const [key,[id,label]] of Object.entries(shortcuts)){
+  const el=by(id),combo='Alt+'+key.toUpperCase();
+  el.setAttribute('aria-keyshortcuts',combo);
+  if(id!=='pipelineTableWrap')el.title=label+' ('+combo+')';
+ }
+ document.addEventListener('keydown',e=>{
+  if(!e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.isComposing||e.defaultPrevented)return;
+  const action=shortcuts[e.key.toLowerCase()];
+  if(!action||!by('sessionBar').getClientRects().length)return;
+  if([...document.querySelectorAll('#loginGate,.invoice-modal-overlay,.urg-overlay,#bdayListOverlay,#adminLightbox,dialog[open]')].some(el=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'))return;
+  e.preventDefault();
+  if(!by('pipelineView').getClientRects().length)window.switchAdminTab('pipeline');
+  if(action[0]==='pipelineTableWrap')return showQueue();
+  const el=by(action[0]);
+  el.focus({preventScroll:true});
+  el.scrollIntoView({block:'center'});
+  if(action[0]!=='mobile')el.select();
+ });
+})();
+</script><style>
+#press{--ink:#17243a;--line:#cbd5e1;--panel:white;color:var(--ink);background:var(--panel);box-sizing:border-box}
+.dark-mode #press{--ink:#f1f5f9;--line:#42526b;--panel:#162338;color-scheme:dark}
+#press .qline,#press .qbar,#jobTools{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:10px 0}
+#press .qline b{margin-right:auto}
+#press #numbers{width:auto;padding:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px}
+#press button,#bulkCards{background:#1e40af;color:white;border:none;border-radius:6px;padding:9px 13px;cursor:pointer;font-weight:600;width:auto}
+#jobTools{justify-content:flex-end;font-size:12px}
+#jobTools kbd{padding:3px 5px;border:1px solid #94a3b8;border-radius:4px;font-weight:700}
+#jobTools span{white-space:nowrap}
+.pick,#press input[type=checkbox]{width:15px!important;height:15px;vertical-align:middle;margin:0 5px 0 0;accent-color:#167aff}
+#press{width:min(600px,94vw);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 80px #0005}
+#press::backdrop{background:#020918aa;backdrop-filter:blur(4px)}
+#press label{display:inline-flex;align-items:center;color:var(--ink);text-transform:none;margin:8px 10px 12px 0}
+#press button:disabled{opacity:.5;cursor:default}
+#chosen{max-height:32vh;overflow:auto;margin:10px 0}
+#chosen div{display:flex;align-items:center;justify-content:space-between;padding:5px;border-bottom:1px solid var(--line);font-size:13px}
+
+
+#pipelineView .date-filter-bar{gap:6px;padding:10px}#pipelineView .date-filter-bar input[type=date]{padding:7px 4px;font-size:12px}#pipelineView .date-filter-bar button{padding:8px 10px}.reportGroup{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+#bulkCards,#keyButton,#keyGuide button{cursor:pointer;background:#0f766e;color:white;border:none;border-radius:6px;padding:8px 13px;font-size:12px;font-weight:700;white-space:nowrap;width:auto;margin:0}
+#keyButton,#keyGuide button{background:#4145bd}
+#keyGuide,#press{font-family:inherit;max-height:88vh;overflow:auto;box-shadow:0 24px 80px #02061766;border-radius:18px;padding:24px;border:1px solid #94a3b855}
+#keyGuide{background:white;color:#17243a;width:min(420px,92vw)}
+.dark-mode #keyGuide{background:#122038;color:#eef5ff}
+#keyGuide::backdrop{background:#020918aa}
+#keyGuide div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #94a3b844;font-size:13px}
+#keyGuide kbd{background:#6389ee22;padding:4px 7px;border-radius:5px;font-weight:bold;white-space:nowrap}
+#keyGuide button{margin-top:14px}
+#registerTicketBtn:after{content:'F2';margin-left:12px;background:#0002;border:1px solid #fff5;border-radius:5px;padding:2px 6px;font-size:11px}
+#press{--accent:#2456bc;--soft:#f1f5fb;--blue:#2553ad;font-size:14px}
+.dark-mode #press{--soft:#0e192c;--blue:#96c4ff}
+#press .qline:first-child{background:linear-gradient(110deg,#183888,#205ccd);color:white;margin:-24px -24px 22px;padding:18px 22px;font-size:21px}
+#press .qline:first-child b:before{content:'⎙';margin-right:12px}
+#press #shut{background:#ffffff24;font-size:21px;padding:3px 10px}
+#press #numbers{font-size:14px;padding:12px;background:var(--soft)}
+#press button{border-radius:8px;background:var(--accent);padding:11px 16px}
+#press button:not(:disabled):hover,#bulkCards:hover,#keyButton:hover{filter:brightness(1.15)}
+#press :is(#pagePick,#clearPick),#chosen button{background:transparent;color:var(--blue);padding:6px 0;font-size:12px}
+#press #clearPick{float:right}
+#chosen{background:var(--soft);border-radius:10px;margin:10px 0 22px;max-height:25vh}
+#chosen:empty:before{content:'Add job numbers above or select jobs from the queue.';display:block;padding:20px 10px;text-align:center;font-size:13px;opacity:.8}
+#chosen div{padding:9px 13px;gap:14px;overflow-wrap:anywhere}
+#chosen div:last-child{border:0}
+#press label{padding:14px 8px;border:1px solid var(--line);border-radius:9px;width:31%;justify-content:center;box-sizing:border-box;cursor:pointer;margin:12px 1% 0 0;font-size:13px}
+#press label:has(:checked){background:#397cf51c;color:var(--blue);border-color:#4088ff}
+#press .qline:last-child{border-top:1px solid var(--line);padding-top:18px;margin:22px 0 0}
+#press #runPrint{padding:13px 20px;background:#0b796a}
+@media(max-width:540px){#press label{width:100%;justify-content:flex-start}#press #runPrint{width:100%}}
+</style>
+<script>
+(()=>{
+const $=id=>document.getElementById(id)
+const btn=(label,fn)=>{let b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b}
+const print=btn('Reprint cards',()=>{update();$('press').showModal();$('numbers').focus()})
+print.id='bulkCards';print.className='btn-reset-filters'
+const report=document.querySelector('#pipelineView .btn-report'),group=document.createElement('div');group.className='reportGroup';report.before(group);group.append(report,print)
+const help=document.createElement('dialog');help.id='keyGuide'
+const close=btn('Close',()=>help.close())
+help.innerHTML='<h2>Keyboard shortcuts</h2>'
+for(const [key,label] of Object.entries({'F2':'Register job from the entry form','F3 / Alt + J':'Focus job entry','F4':'Look up customer','F6 / Alt + K':'Search jobs','F7':'Reprint cards','F8':'Invoice selected job row','Alt + N':'Search job number','Alt + U':'Edit job','Alt + Q':'Job queue','Esc':'Close this guide or reprint dialog'})){
+ const row=document.createElement('div');row.innerHTML='<kbd>'+key+'</kbd><span>'+label+'</span>';help.append(row)
+}
+help.append(close);document.body.append(help)
+const keys=btn('⌨ Shortcuts',()=>help.showModal());keys.id='keyButton'
+$('profileAvatarBtnA').before(keys)
+const visible=x=>x&&x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden'
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.defaultPrevented||e.isComposing||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey||!visible($('sessionBar'))||!visible($('pipelineView')))return
+ if([...document.querySelectorAll('dialog[open],#loginGate,.invoice-modal-overlay,.urg-overlay,#adminLightbox,#bdayListOverlay,#notifPanel')].some(visible))return
+ if(!['F2','F3','F4','F6','F7','F8'].includes(e.key))return
+ e.preventDefault()
+ if(e.key==='F2'){
+ if(!$('registrationForm').contains(document.activeElement)){ $('mobile').focus();showToast('Focus the job form, then press F2 to register.','info');return }
+ $('registerTicketBtn').click()
+ }
+ if(e.key==='F3')$('mobile').focus()
+ if(e.key==='F4')lookupReturningCustomer()
+ if(e.key==='F6'){$('fQuickSearch').focus();$('fQuickSearch').select()}
+ if(e.key==='F7')print.click()
+ if(e.key==='F8'){
+ const invoice=document.querySelector('#pipelineRowsContainer tr.job-row-selected .btn-invoice-link')
+ if(invoice)invoice.click();else showToast('Click a job row first to open its invoice.','info')
+ }
+})
+document.body.insertAdjacentHTML('beforeend',`<dialog id="press" aria-label="Reprint job cards">
+<div class="qline"><b>Reprint job cards</b><button id="shut" aria-label="Close">×</button></div>
+<strong>Select jobs</strong><div class="qbar"><input type="text" style="flex:1;min-width:145px" id="numbers" aria-label="Job numbers" placeholder="Job numbers, e.g. 17239, 17238"><button id="include">Add</button></div>
+<div role="alert" id="miss" style="color:#ed7744"></div>
+<button id="pagePick">Select current page</button> <button id="clearPick">Clear selection</button>
+<div id="chosen"></div><strong>A5 pages for each job</strong><br>
+<label><input type="checkbox" checked>1 · Customer</label><label><input type="checkbox" checked>2 · Office</label><label><input type="checkbox">3 · Diagnostic</label>
+<div class="qline"><b id="count" aria-live="polite" style="font-size:15px"></b><button class="primary" id="runPrint">Print selected →</button></div></dialog>`)
+const picks=new Set(),pages=()=>Array.from($('press').querySelectorAll('input[type=checkbox]'),x=>x.checked),lookup=n=>jobsCacheArray.find(j=>String(j.jobNum)===n)
+function update(){
+ print.textContent='⎙ Reprint Cards'+(picks.size?' ('+picks.size+')':'')
+ document.querySelectorAll('.pick').forEach(x=>x.checked=picks.has(x.value))
+ $('chosen').replaceChildren()
+ for(const n of picks){
+ let row=document.createElement('div'),j=lookup(n)
+ row.append('#'+n+' · '+(j?j.customer+' · '+(j.model||j.itemType):'Unavailable'),btn('Remove',()=>{picks.delete(n);update()}));$('chosen').append(row)
+ }
+ let total=picks.size*pages().filter(Boolean).length
+ $('count').textContent=picks.size+' jobs · '+total+' A5 pages'
+ $('runPrint').disabled=!total||!!$('numbers').value.trim()||[...picks].some(n=>!lookup(n))
+}
+$('numbers').oninput=()=>{$('miss').textContent='';update()}
+$('numbers').onkeydown=e=>{if(e.key==='Enter')$('include').click()}
+$('include').onclick=()=>{
+ let bad=[]
+ for(let n of $('numbers').value.split(/[\s,;#]+/).filter(Boolean))lookup(n)?picks.add(n):bad.push(n)
+ $('numbers').value=bad.join(', ');$('miss').textContent=bad.length?'Unavailable job numbers. Correct or clear them to print.':''
+ update()
+}
+$('pagePick').onclick=()=>{document.querySelectorAll('.pick').forEach(x=>picks.add(x.value));update()}
+$('shut').onclick=()=>$('press').close()
+$('clearPick').onclick=()=>{picks.clear();$('numbers').value='';$('miss').textContent='';update()}
+$('press').onchange=update
+$('runPrint').onclick=()=>{
+ update();if($('runPrint').disabled)return
+ let types=pages()
+ openBulkCardPrintWindow([...picks].map(n=>normalizeJobForCard({...lookup(n),includeDiagnosticPage:types[2]})),null,types)
+}
+
+window.addReprintPick=(tr,j)=>{
+ const id=tr.querySelector('.job-card-inner td')
+ const pick=document.createElement('input');pick.type='checkbox';pick.className='pick';pick.value=String(j.jobNum);pick.checked=picks.has(pick.value);pick.setAttribute('aria-label','Select job '+j.jobNum)
+ pick.onclick=e=>e.stopPropagation();pick.onchange=()=>{pick.checked?picks.add(pick.value):picks.delete(pick.value);update()}
+ id.prepend(pick)
+
+}
+})()
+</script></body>
 </html>

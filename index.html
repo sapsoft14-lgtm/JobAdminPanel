@@ -1154,6 +1154,13 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
                     </select>
                 </div>
             </div>
+            <div class="form-group" id="uShowInTechWrap" style="display:none; margin-bottom:12px;">
+                <label style="display:flex; align-items:center; gap:8px; text-transform:none; font-weight:600; cursor:pointer;">
+                    <input type="checkbox" id="uShowInTech" style="width:auto; margin:0;">
+                    👷 Also show in technician list (can be assigned jobs)
+                </label>
+                <div style="font-size:11px; color:#94a3b8; margin-top:2px;">Super Admins are hidden from technician lists unless this is ticked.</div>
+            </div>
             <button type="submit" id="userFormSubmitBtn" class="btn-blue">💾 Save User</button>
             <button type="button" id="userFormCancelBtn" class="btn-reset-filters" style="display:none;" onclick="resetUserForm()">✕ Cancel Edit</button>
         </form>
@@ -4406,9 +4413,9 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
             <tr>
                 <td>${esc_(u.username)}</td>
                 <td>${u.profilePicUrl ? `<img src="${u.profilePicUrl}" class="user-avatar-thumb" onerror="this.outerHTML='<span class=\\'user-avatar-thumb-fallback\\'>${getInitialsA(u.techName)}</span>'">` : `<span class="user-avatar-thumb-fallback">${getInitialsA(u.techName)}</span>`} ${esc_(u.techName)}</td>
-                <td>${u.role ? `<span style="background:#1e3a8a; color:white; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700;">${esc_(u.role)}</span>` : 'Technician'}</td>
+                <td>${u.role ? `<span style="background:#1e3a8a; color:white; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700;">${esc_(u.role)}</span>${u.showInTechList ? ' <span style="background:#e0f2fe; color:#0369a1; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700;" title="Listed in technician dropdowns">👷 In tech list</span>' : ''}` : 'Technician'}</td>
                 <td>
-                    <a class="history-link" onclick="editUserRow(${jsAttr_(u.username)}, ${jsAttr_(u.techName)}, ${jsAttr_(u.role)})">✏️ Edit</a> &nbsp;
+                    <a class="history-link" onclick="editUserRow(${jsAttr_(u.username)}, ${jsAttr_(u.techName)}, ${jsAttr_(u.role)}, ${u.showInTechList ? 'true' : 'false'})">✏️ Edit</a> &nbsp;
                     <a class="history-link" style="color:#dc2626;" onclick="deleteUserRow(${jsAttr_(u.username)})">🗑️ Delete</a>
                 </td>
             </tr>`).join('');
@@ -4547,11 +4554,21 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
         }).join('');
     }
 
-    function editUserRow(username, techName, role) {
+    // Checkbox "Also show in technician list" only makes sense for Super Admins.
+    function syncShowInTechVisibility() {
+        const isSuper = (document.getElementById('uRole').value || '').trim().toLowerCase() === 'super admin';
+        document.getElementById('uShowInTechWrap').style.display = isSuper ? '' : 'none';
+        if (!isSuper) document.getElementById('uShowInTech').checked = false;
+    }
+    document.getElementById('uRole').addEventListener('change', syncShowInTechVisibility);
+
+    function editUserRow(username, techName, role, showInTechList) {
         document.getElementById('uOriginalUsername').value = username;
         document.getElementById('uUsername').value = username;
         document.getElementById('uTechName').value = techName;
         document.getElementById('uRole').value = role || '';
+        syncShowInTechVisibility();
+        document.getElementById('uShowInTech').checked = !!showInTechList;
         document.getElementById('uPassword').value = '';
         document.getElementById('uPasswordHint').innerText = '— leave blank to keep current password';
         document.getElementById('userFormSubmitBtn').innerText = '💾 Update User';
@@ -4561,6 +4578,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
 
     function resetUserForm() {
         document.getElementById('userForm').reset();
+        syncShowInTechVisibility();
         document.getElementById('uOriginalUsername').value = '';
         document.getElementById('uPasswordHint').innerText = '';
         document.getElementById('userFormSubmitBtn').innerText = '💾 Save User';
@@ -4588,7 +4606,8 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
             username: document.getElementById('uUsername').value.trim(),
             password: document.getElementById('uPassword').value,
             techName: document.getElementById('uTechName').value.trim(),
-            role: document.getElementById('uRole').value
+            role: document.getElementById('uRole').value,
+            showInTechList: document.getElementById('uShowInTech').checked
         };
         fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(payload) })
         .then(res => res.json())

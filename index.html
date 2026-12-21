@@ -655,7 +655,18 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
         .session-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
 </style>
 <style>
-#festivalArt{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999}
+#festivalArt{position:fixed;inset:0;overflow:hidden;pointer-events:none!important;z-index:25;opacity:.84;transition:opacity .18s ease}
+#festivalArt *{pointer-events:none!important}
+#festivalArt.is-christmas{opacity:1}
+#festivalArt.is-working{visibility:hidden;opacity:0;transition:none}
+#festivalArt.is-working .p,#festivalArt.is-working .s,#festivalArt.is-working img{animation-play-state:paused!important}
+#festivalArt .p .art{max-width:min(11vw,104px)}
+#festivalArt .p img{max-width:min(10vw,100px)}
+#festivalArt .foodSprite{max-width:min(10vw,94px);max-height:min(10vw,94px)}
+#festivalArt .p.edge-left{left:var(--edge-gap,1vw);right:auto}
+#festivalArt .p.edge-right{right:var(--edge-gap,1vw);left:auto}
+@media(max-width:600px){#festivalArt{opacity:.72}#festivalArt .p img{max-width:11vw}#festivalArt .p .art{max-width:12vw}}
+
 #festivalArt canvas{position:absolute;inset:0;width:100%;height:100%}
 #festivalArt .p{position:absolute;display:block;opacity:0;will-change:transform,opacity;animation:var(--dur) linear var(--delay) infinite}
 #festivalArt .p.fall{top:0;animation-name:festFall}
@@ -695,7 +706,7 @@ body.dark-mode .bulk-item-row-header { color: #c7d2fe; }
 @keyframes festWave{from{transform:skewY(-6deg) scaleX(1)}to{transform:skewY(6deg) scaleX(.92)}}
 @keyframes festGlow{from{filter:brightness(.95) drop-shadow(0 0 3px var(--light,#fbbf24))}to{filter:brightness(1.22) drop-shadow(0 0 9px var(--light,#fbbf24)) drop-shadow(0 0 15px var(--light,#fbbf24))}}
 @keyframes festSpin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#festivalArt .p{animation:none!important;top:8px!important;bottom:auto;opacity:.7}#festivalArt .s,#festivalArt img{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#festivalArt .p{animation:none!important;top:var(--static-top,8%)!important;bottom:auto;opacity:.7}#festivalArt .s,#festivalArt img{animation:none!important}}
 @media print{#festivalArt{display:none}}
 .festChoice{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0;border:1px solid #94a3b866;border-radius:10px;font:600 14px system-ui;cursor:pointer}
 .festChoice input{width:19px!important;height:19px;accent-color:#0d9488}
@@ -720,7 +731,7 @@ body.dark-mode .festResetBtn{color:#5eead4}
 body.dark-mode .festPreviewPanel label{color:#e2e8f0}
 body.dark-mode .festPreviewControls select{background:#0f172a;color:#e2e8f0;border-color:#475569}
 body.dark-mode .festPreviewPanel small{color:#94a3b8}
-#festivalArt.is-preview{z-index:10002}
+#festivalArt.is-preview{z-index:25}
 #festPreviewDock{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);box-sizing:border-box;background:#0f172a;color:white;padding:8px 10px 8px 15px;border:1px solid #475569;border-radius:10px;box-shadow:0 4px 20px #0004;z-index:10003;font:600 12px/1.3 system-ui}
 #festPreviewDock[hidden],#profileModalOverlayA[style*="flex"] ~ #festPreviewDock{display:none!important}
 #festPreviewDockLabel{min-width:0;overflow-wrap:anywhere}
@@ -813,6 +824,21 @@ const HEARTS=[heart('#ef406d','#ffb4ca','#a91648'),heart('#ec2852','#ff848e','#b
 // Friendly original Santa cutout, leaning around the left screen edge.
 // The right-hand version is mirrored by CSS; no external assets are required.
 const SANTA=U('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 160"><defs><linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5252"/><stop offset="1" stop-color="#af1534"/></linearGradient><radialGradient id="face"><stop stop-color="#ffe4c8"/><stop offset="1" stop-color="#f1b17e"/></radialGradient><linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#dce8ec"/></linearGradient></defs><g transform="rotate(-10 56 90)"><path d="M-12 157V104Q9 78 52 83Q85 85 103 112L113 158Z" fill="url(#coat)" stroke="#9d1530" stroke-width="2"/><path d="M54 115L55 160H39V120" fill="url(#fur)"/><ellipse cx="54" cy="73" rx="32" ry="37" fill="url(#face)" stroke="#c98762" stroke-width="1.3"/><ellipse cx="23" cy="75" rx="8" ry="10" fill="#f3bb91"/><ellipse cx="85" cy="75" rx="8" ry="10" fill="#f3bb91"/><path d="M21 62C14 85 21 113 44 127Q54 140 64 127C87 115 96 86 88 62L82 82Q77 90 71 82Q57 95 42 82Q36 89 28 82Z" fill="url(#fur)" stroke="#c8d8df" stroke-width="1.1"/><path d="M26 55Q13 41 24 22Q37 4 62 9Q82 9 99 29L115 46Q94 42 81 34L87 56Z" fill="url(#coat)" stroke="#9d1530" stroke-width="2"/><path d="M31 30Q43 13 64 15Q42 18 37 35" fill="#ff8991" opacity=".8"/><path d="M21 45Q56 40 87 48Q93 50 90 60Q87 65 81 64L26 60Q15 61 17 53Z" fill="url(#fur)" stroke="#c8d8df" stroke-width="1.2"/><circle cx="113" cy="46" r="11" fill="url(#fur)" stroke="#c8d8df" stroke-width="1.2"/><path d="M34 66Q41 61 47 66M64 66Q71 61 78 66" fill="none" stroke="#fcfbf1" stroke-width="5" stroke-linecap="round"/><ellipse cx="42" cy="73" rx="3.8" ry="5.2" fill="#29323e"/><ellipse cx="70" cy="73" rx="3.8" ry="5.2" fill="#29323e"/><circle cx="43" cy="71" r="1.2" fill="#fff"/><circle cx="71" cy="71" r="1.2" fill="#fff"/><ellipse cx="33" cy="82" rx="6" ry="4" fill="#ef8f8f" opacity=".65"/><ellipse cx="79" cy="82" rx="6" ry="4" fill="#ef8f8f" opacity=".65"/><path d="M43 94Q56 106 69 94" fill="#9c434a" stroke="#9c434a" stroke-width="1.7" stroke-linecap="round"/><ellipse cx="49" cy="87" rx="13" ry="7" fill="#fffaf2" transform="rotate(-13 49 87)"/><ellipse cx="65" cy="87" rx="13" ry="7" fill="#fffaf2" transform="rotate(13 65 87)"/><ellipse cx="56" cy="82" rx="7" ry="6" fill="#edaa90" stroke="#c98762" stroke-width=".7"/><path d="M83 125Q103 110 116 109L127 122Q111 140 91 146Z" fill="url(#coat)" stroke="#9d1530" stroke-width="1.4"/><rect x="108" y="107" width="18" height="18" rx="6" transform="rotate(-20 117 116)" fill="url(#fur)"/><path d="M122 111Q121 99 125 96Q129 95 129 104Q134 94 139 98Q148 101 146 114Q141 124 129 123Z" fill="#e43a45" stroke="#a71932" stroke-width="1.2"/><path d="M0 113Q13 105 18 114Q25 120 16 130L0 134Z" fill="url(#fur)" stroke="#c8d8df" stroke-width="1"/></g></svg>');
+// Original decorative artwork for the additional Sri Lankan festive occasions.
+const pongalPot=sv('<defs><linearGradient id="pot"><stop stop-color="#dc8f4f"/><stop offset=".6" stop-color="#b65828"/><stop offset="1" stop-color="#853c1f"/></linearGradient></defs><path d="M3 44L10 6M6 31L1 22M8 22L16 14M42 44L36 6M39 32L47 22M37 20L30 12" stroke="#48934c" stroke-width="2.8" stroke-linecap="round"/><path d="M14 19Q9 23 12 35Q15 43 24 44Q33 43 36 35Q39 23 34 19Z" fill="url(#pot)" stroke="#84391f"/><path d="M12 25H36M12 34H36" stroke="#ffda82" stroke-width="2.4"/><path d="M13 23L19 29L24 23L29 29L35 23" fill="none" stroke="#fff4cb" stroke-width="1.2"/><ellipse cx="24" cy="19" rx="12" ry="4" fill="#9b4b22"/><path d="M12 18Q11 13 16 12Q15 7 21 8Q24 3 28 8Q35 7 34 12Q39 14 36 19Q33 23 30 19Q26 25 23 19Q18 24 16 19Z" fill="#fff6d4" stroke="#dabf8d" stroke-width=".8"/><circle cx="24" cy="34" r="3" fill="#f5c451"/>');
+const festiveSun=sv('<g stroke="#efa32c" stroke-width="2.6" stroke-linecap="round">'+ring(12,20,(x,y)=>'<path d="M'+x+' '+y+'L'+(24+(x-24)*.79)+' '+(24+(y-24)*.79)+'"/>')+'</g><circle cx="24" cy="24" r="13" fill="#ffd36d" stroke="#eda328" stroke-width="1.4"/><circle cx="20" cy="19" r="5" fill="#fff5bd" opacity=".65"/>');
+const trident=sv('<defs><linearGradient id="tri"><stop stop-color="#ae6b18"/><stop offset=".5" stop-color="#ffe5a3"/><stop offset="1" stop-color="#ba7b25"/></linearGradient></defs><path d="M24 3L28 13H25.5V43H22.5V13H20ZM8 8L12 15H10Q10 24 22 27V30Q5 29 6 15H4ZM40 8L44 15H42Q43 29 26 30V27Q38 24 38 15H36Z" fill="url(#tri)" stroke="#9a641c" stroke-width=".8"/><path d="M17 34Q24 29 31 34M17 37Q24 32 31 37" stroke="#e69b47" stroke-width="1.2" fill="none"/><rect x="19" y="43" width="10" height="2.5" rx="1" fill="#a77828"/>');
+const crescent=(c,h)=>sv('<path d="M34 4A20 20 0 1 0 40 38A18 18 0 0 1 34 4Z" fill="'+c+'" stroke="'+h+'" stroke-width="1.3"/><polygon points="'+star(34,17,8,3.7,5)+'" fill="'+c+'" stroke="'+h+'" stroke-width=".8"/><path d="M12 12Q6 22 13 34" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/>');
+const islamicLantern=(c,light,accent)=>sv('<defs><radialGradient id="i"><stop stop-color="#fffbe2"/><stop offset=".72" stop-color="'+light+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient></defs><path d="M20 7V4a4 4 0 0 1 8 0v3" fill="none" stroke="'+accent+'" stroke-width="2"/><path d="M24 6L37 17H11Z" fill="'+accent+'" stroke="'+c+'"/><rect x="13" y="17" width="22" height="22" rx="3" fill="url(#i)" stroke="'+accent+'" stroke-width="2.2"/><path d="M24 18V39M17 18L30 39M31 18L18 39" stroke="'+accent+'" stroke-width="1.2" opacity=".83"/><path d="M10 39H38L30 45H18Z" fill="'+accent+'" stroke="'+c+'"/><path d="M24 45V48" stroke="'+accent+'" stroke-width="1.7"/>');
+const egg=(c,h,d)=>sv('<defs><radialGradient id="e" cx=".3" cy=".27" r=".82"><stop stop-color="'+h+'"/><stop offset=".65" stop-color="'+c+'"/><stop offset="1" stop-color="'+d+'"/></radialGradient></defs><path d="M24 3C14 3 6 20 6 30C6 40 13 45 24 45S42 40 42 30C42 20 34 3 24 3Z" fill="url(#e)" stroke="'+d+'" stroke-width="1.2"/><path d="M10 23Q17 17 24 23T38 23M7 31Q15 25 24 31T41 31M12 39Q24 32 36 39" fill="none" stroke="#fff7da" stroke-width="2.2"/><circle cx="24" cy="12" r="2.6" fill="#fff7da"/>');
+const lily=sv('<path d="M24 29Q19 36 25 46" stroke="#478d54" stroke-width="2.4" fill="none"/><path d="M23 39Q9 30 8 36Q14 43 24 43M24 37Q37 28 40 31Q34 40 24 42" fill="#5aaf72" stroke="#3e8e4f"/><g fill="#fffdf2" stroke="#cbd3d4" stroke-width=".8"><path d="M24 26Q7 26 3 10Q18 5 24 26Z"/><path d="M24 26Q41 26 45 10Q30 5 24 26Z"/><path d="M24 27Q8 12 17 3Q28 10 24 27Z"/><path d="M24 27Q40 12 31 3Q20 10 24 27Z"/><path d="M24 29Q13 26 24 10Q35 26 24 29Z"/></g><g stroke="#d6a62e" stroke-width="1.7" stroke-linecap="round"><path d="M24 22V14M24 22L17 18M24 22L31 18"/></g>');
+const diya=(c,accent)=>sv('<defs><radialGradient id="fl"><stop stop-color="#fffbe3"/><stop offset=".55" stop-color="#ffd457"/><stop offset="1" stop-color="#ed7626"/></radialGradient><linearGradient id="d"><stop stop-color="'+accent+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient></defs><ellipse cx="24" cy="16" rx="14" ry="14" fill="#ffca55" opacity=".14"/><path d="M24 3C28 10 33 14 31 20A7 7 0 0 1 17 20C15 14 21 9 24 3Z" fill="url(#fl)" stroke="#ed9a31"/><path d="M24 21V26" stroke="#6c4a23" stroke-width="1.4"/><path d="M4 28Q8 42 24 44Q40 42 44 28Z" fill="url(#d)" stroke="'+c+'"/><ellipse cx="24" cy="28" rx="20" ry="4" fill="'+accent+'" stroke="'+c+'"/><path d="M9 33Q24 38 39 33" stroke="#ffe3a0" stroke-width="1.8" fill="none"/><g fill="#ffe5ac"><circle cx="17" cy="39" r="1.3"/><circle cx="24" cy="41" r="1.3"/><circle cx="31" cy="39" r="1.3"/></g>');
+const rangoli=sv('<circle cx="24" cy="24" r="22" fill="#fbe0aa" stroke="#d49b39"/><polygon points="'+star(24,24,20,10,8)+'" fill="#cf4b8b"/><polygon points="'+star(24,24,16,8,8)+'" fill="#39b4a1"/><polygon points="'+star(24,24,11,5,8)+'" fill="#f7ae3e"/><circle cx="24" cy="24" r="4" fill="#fff3aa"/>'+ring(8,18,(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="1.6" fill="#fff8e3"/>'));
+const drum=sv('<defs><linearGradient id="dr"><stop stop-color="#f0b65c"/><stop offset="1" stop-color="#92502a"/></linearGradient></defs><path d="M8 10Q24 16 40 10L36 38Q24 34 12 38Z" fill="url(#dr)" stroke="#995722"/><ellipse cx="24" cy="10" rx="17" ry="5" fill="#f9e2b0" stroke="#ad792e" stroke-width="1.6"/><ellipse cx="24" cy="38" rx="13" ry="4.5" fill="#e6ba79" stroke="#995722"/><path d="M10 14L18 37L25 15L32 37L38 14M14 14L30 37" stroke="#fff1cd" stroke-width="1.3" fill="none"/>');
+const EID_CRESCENTS=[crescent('#edc866','#ab7921'),crescent('#71d0b3','#368d7f')];
+const EID_LAMPS=[islamicLantern('#167775','#b9fbe6','#f0c66b'),islamicLantern('#5146ac','#ded1ff','#f5d38b')];
+const EASTER_EGGS=[egg('#e98cb7','#ffddec','#c25893'),egg('#7dbae4','#d9f5ff','#428bb9'),egg('#fad068','#fff5bf','#cf9332')];
+const DIWALI_LAMPS=[diya('#ab462e','#e8a94a'),diya('#9154aa','#e0a4ed'),diya('#287b7c','#53c3b7')];
 const PREF_DEFAULTS={speed:100,size:75,amount:100};
 const normalizePrefs=(v={})=>{v=v||{};const limit=(x,min,max,fallback)=>x===null||x===''||!Number.isFinite(Number(x))?fallback:Math.min(max,Math.max(min,Math.round(Number(x)/25)*25));return {speed:limit(v.speed,50,200,PREF_DEFAULTS.speed),size:limit(v.size,50,175,PREF_DEFAULTS.size),amount:limit(v.amount,25,200,PREF_DEFAULTS.amount)}};
 
@@ -822,14 +848,31 @@ const T={
  'Christmas':{mode:'fall',n:30,sz:[12,26],dur:[9,18],sway:[12,40],op:[.5,.9],col:['#73b8df','#e6ad39','#b0d8fa'],items:[()=>'❄',()=>'✧',()=>'❅']},
  'New Year':{mode:'fireworks'},
  "Valentine's Day":{mode:'rise',n:18,sz:[24,45],dur:[11,18],sway:[15,34],op:[.75,1],items:HEARTS.map(u=>z=>im(u,z))},
- 'Independence Day':{mode:'across',n:8,sz:[28,42],dur:[13,20],sway:[8,20],op:[.95,1],col:['#8D2029','#EB7400','#00534E'],items:[z=>im(FLAG,z*2.4,'flag')]},
+ 'Independence Day':{mode:'fall',n:6,sz:[23,34],dur:[24,35],sway:[2,6],op:[.88,1],col:['#8D2029','#EB7400','#00534E'],items:[z=>im(FLAG,z*2.4,'flag')]},
  'Sinhala and Tamil New Year':{mode:'rise',n:12,sz:[58,76],dur:[14,22],sway:[14,34],op:[.9,1],items:FOOD.map(f=>z=>foodArt(f,z))},
  'Vesak':{mode:'rise',n:12,sz:[52,75],dur:[17,27],sway:[8,19],op:[.95,1],items:LANT.map((u,i)=>z=>im(u,z,'glow').replace('style="','style="--light:'+LANT_LIGHT[i]+';'))},
+ 'Thai Pongal':{mode:'rise',n:12,sz:[39,55],dur:[16,24],sway:[8,18],op:[.9,1],items:[z=>im(pongalPot,z),z=>im(festiveSun,z*.8,'glow'),z=>im(pongalPot,z),z=>im(rangoli,z*.78,'spin')]},
+ 'Maha Shivaratri':{mode:'rise',n:10,sz:[34,48],dur:[19,27],sway:[6,15],op:[.85,1],items:[z=>im(trident,z),z=>im(posonLamp,z*.9,'glow'),z=>im(posonLotus('#fffde7','#b3bac8'),z),z=>im(trident,z)]},
+ 'Eid al-Fitr':{mode:'rise',n:12,sz:[32,46],dur:[16,24],sway:[8,18],op:[.88,1],items:[...EID_CRESCENTS.map(u=>z=>im(u,z)),...EID_LAMPS.map(u=>z=>im(u,z,'glow')),sparkle]},
+ 'Easter':{mode:'fall',n:12,sz:[32,48],dur:[15,23],sway:[8,17],op:[.9,1],items:[...EASTER_EGGS.map(u=>z=>im(u,z)),z=>im(lily,z),sparkle]},
+ 'Eid al-Adha':{mode:'rise',n:10,sz:[35,48],dur:[18,26],sway:[6,15],op:[.9,1],items:[z=>im(EID_CRESCENTS[0],z),z=>im(EID_LAMPS[0],z,'glow'),z=>im(EID_CRESCENTS[1],z),z=>im(EID_LAMPS[1],z,'glow')]},
+ 'Esala Poya':{mode:'fall',n:12,sz:[36,49],dur:[18,26],sway:[8,17],op:[.9,1],items:[z=>im(posonFlag,z*1.15,'flag'),z=>im(drum,z),z=>im(posonLotus('#ffe4ee','#cf6894'),z),z=>im(posonWhiteLantern,z*.85,'glow')]},
+ 'Milad-un-Nabi':{mode:'rise',n:10,sz:[33,45],dur:[18,26],sway:[6,15],op:[.85,1],items:[z=>im(EID_CRESCENTS[1],z),z=>im(EID_LAMPS[0],z,'glow'),z=>im(EID_CRESCENTS[0],z),sparkle]},
+ 'Deepavali':{mode:'rise',n:14,sz:[33,50],dur:[15,23],sway:[9,20],op:[.9,1],items:[...DIWALI_LAMPS.map(u=>z=>im(u,z,'glow')),z=>im(rangoli,z,'spin'),sparkle]},
  'Poson':{mode:'fall',n:16,sz:[34,46],dur:[16,24],sway:[8,24],op:[.88,1],items:POSON_ART}
 };
 const STILL={mode:'fall',n:8,sz:[16,24],dur:[10,12],sway:[0,1],op:[.7,.8],col:['#e6ad39','#dc6657','#38bdf8'],items:[()=>'🎆',sparkle,sparkle]};
 
 /* ── Calendar (Asia/Colombo). Poya dates: add new years here. ── */
+// Official Sri Lankan holiday dates from the Central Bank / government
+// 2026 and 2027 holiday calendars. Islamic dates are subject to official
+// moon-sighting/holiday revisions; update the table when announced.
+// Easter Sunday is two days after the published Good Friday date.
+// Future years intentionally require a verified annual holiday table.
+const EXTRA_DATES={
+ 2026:{'Thai Pongal':[1,15],'Maha Shivaratri':[2,15],'Eid al-Fitr':[3,21],'Easter':[4,5],'Eid al-Adha':[5,28],'Esala Poya':[7,29],'Milad-un-Nabi':[8,26],'Deepavali':[11,8]},
+ 2027:{'Thai Pongal':[1,15],'Maha Shivaratri':[3,6],'Eid al-Fitr':[3,10],'Easter':[3,28],'Eid al-Adha':[5,17],'Esala Poya':[7,18],'Milad-un-Nabi':[8,15],'Deepavali':[10,28]}
+};
 const POYA={Vesak:{2026:[5,1],2027:[5,19]},Poson:{2026:[6,29],2027:[6,18]}};
 const WEEK=[3,3]; // days before / after the poya date → a 7-day window
 const dn=(y,m,d)=>Date.UTC(y,m-1,d)/864e5;
@@ -841,6 +884,8 @@ function themeFor(y,m,d){
  if(md>=201&&md<=207)return 'Independence Day'; // February 1–7 inclusive
  if(md===214)return "Valentine's Day"; // February 14
  if(md>=412&&md<=415)return 'Sinhala and Tamil New Year';
+ // Exact-day holidays take precedence over an adjacent multi-day animation.
+ for(const [name,date] of Object.entries(EXTRA_DATES[y]||{}))if(m===date[0]&&d===date[1])return name;
  const t=dn(y,m,d);
  for(const k in POYA){const q=POYA[k][y];if(q){const c=dn(y,q[0],q[1]);if(t>=c-WEEK[0]&&t<=c+WEEK[1])return k}}
  return '';
@@ -848,94 +893,180 @@ function themeFor(y,m,d){
 
 /* ── Rendering ── */
 let cur='',stop=()=>{};
+// Keep every floating object in the narrow left/right margin lanes, not
+// in the center of the work area. Cap density on smaller displays.
 function particles(layer,c,scale){
- const {speed,size,amount}=scale;
- const count=Math.max(1,Math.round(c.n*amount));
+ const {speed,size,amount}=scale,mobile=innerWidth<=600,wide=layer.classList.contains('is-christmas');
+ const count=Math.max(1,wide?Math.min(mobile?30:60,Math.round(c.n*amount)):Math.min(mobile?12:24,Math.round(Math.min(c.n,mobile?8:14)*amount)));
+ const mode=c.mode==='across'?'fall':c.mode;
  for(let i=0;i<count;i++){
-  const p=document.createElement('span'),s=document.createElement('i'),z=R(c.sz[0],c.sz[1])*size,d=R(c.dur[0],c.dur[1])/speed;
-  p.className='p '+c.mode;s.className='s';
+  const p=document.createElement('span'),s=document.createElement('i');
+  const z=Math.min(R(c.sz[0],c.sz[1])*size,Math.max(12,innerWidth*.09)),d=R(c.dur[0],c.dur[1])/speed;
+  const side=wide?'full-width':i%2?'edge-right':'edge-left';
+  p.className='p '+mode+' '+side;s.className='s';
   const art=document.createElement('span');art.className='art';art.innerHTML=c.items[i%c.items.length](z);s.append(art);
   s.style.fontSize=z+'px';
   if(c.col)s.style.color=c.col[i%c.col.length];
-  p.style.cssText='--dur:'+d+'s;--delay:-'+R(0,d)+'s;--op:'+R(c.op[0],c.op[1])+';'+(c.mode==='across'?'top:'+R(4,88)+'%':'left:'+(2+i*96/count+R(-2,2))+'%');
-  s.style.setProperty('--sway',R(c.sway[0],c.sway[1])*Math.sqrt(size)+'px');
-  s.style.setProperty('--rot',R(4,16)+'deg');
-  s.style.setProperty('--sd',R(2.5,5)/speed+'s');
+  p.style.cssText='--dur:'+d+'s;--delay:-'+R(0,d)+'s;--op:'+R(c.op[0],c.op[1])+';';
+  if(wide)p.style.left=(2+i*96/count+R(-2,2))+'%';else p.style.setProperty('--edge-gap',R(.35,1.3)+'vw');
+  p.style.setProperty('--static-top',(wide?8:7+Math.floor(i/2)*80/Math.max(1,Math.ceil(count/2)))+'%');
+  s.style.setProperty('--sway',(wide?R(c.sway[0],c.sway[1])*Math.sqrt(size):Math.min(7,R(c.sway[0],c.sway[1])*Math.sqrt(size)))+'px');
+  s.style.setProperty('--rot',(wide?R(4,16):R(2,7))+'deg');
+  s.style.setProperty('--sd',(wide?R(2.5,5):R(3.5,6))/speed+'s');
   p.append(s);layer.append(p);
  }
 }
-// Pointer proximity is tracked globally rather than giving the overlay
-// pointer-events: auto. Forms, selection, menus and buttons stay usable.
+// Hover is lightweight and non-blocking: at most one hit test per pointer
+// movement frame, and no continuous layout reads while the mouse is still.
 function particleHover(layer){
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const items=[...layer.querySelectorAll('.p')];let pointer=null,raf=0,active=null;
  const setActive=p=>{if(active===p)return;active?.classList.remove('is-hovered');active=p;active?.classList.add('is-hovered')};
  function check(){
-  raf=0;if(!pointer)return;
+  raf=0;if(!pointer||layer.classList.contains('is-working')){setActive(null);return}
   let found=null,best=Infinity;
   for(const p of items){
    if(Number(getComputedStyle(p).opacity)<.15)continue;
    const r=p.querySelector('.art').getBoundingClientRect();
-   if(pointer.x<r.left-5||pointer.x>r.right+5||pointer.y<r.top-5||pointer.y>r.bottom+5)continue;
+   if(pointer.x<r.left-3||pointer.x>r.right+3||pointer.y<r.top-3||pointer.y>r.bottom+3)continue;
    const d=Math.hypot(pointer.x-r.left-r.width/2,pointer.y-r.top-r.height/2);
    if(d<best){found=p;best=d}
   }
   setActive(found);
-  if(!reduce)raf=requestAnimationFrame(check);
  }
- function move(e){if(e.pointerType==='touch')return;pointer={x:e.clientX,y:e.clientY};if(!raf)raf=requestAnimationFrame(check)}
  function clear(){pointer=null;cancelAnimationFrame(raf);raf=0;setActive(null)}
+ function move(e){
+  if(e.pointerType==='touch'||layer.classList.contains('is-working')||(!layer.classList.contains('is-christmas')&&e.clientX>innerWidth*.17&&e.clientX<innerWidth*.83)||e.target?.closest?.('button,input,textarea,select,a[href],[role="button"],[contenteditable="true"]')){clear();return}
+  pointer={x:e.clientX,y:e.clientY};if(!raf)raf=requestAnimationFrame(check);
+ }
  function leave(e){if(!e.relatedTarget)clear()}
- addEventListener('pointermove',move,{passive:true,capture:true});document.addEventListener('pointerout',leave,true);addEventListener('blur',clear);
- return ()=>{clear();removeEventListener('pointermove',move,true);document.removeEventListener('pointerout',leave,true);removeEventListener('blur',clear)};
+ addEventListener('pointermove',move,{passive:true,capture:true});document.addEventListener('pointerout',leave,true);addEventListener('blur',clear);layer.addEventListener('fest-work-state',clear);
+ return ()=>{clear();removeEventListener('pointermove',move,true);document.removeEventListener('pointerout',leave,true);removeEventListener('blur',clear);layer.removeEventListener('fest-work-state',clear)};
 }
 function fireworks(layer,scale){
+ // Bound the cost on slower PCs, large monitors, and high-DPI displays.
+ // Render at ~30fps (20fps on sustained slow frames), at most 1.1M pixels,
+ // and batch sparks by color/opacity instead of drawing a shadow per spark.
  const {speed,size,amount}=scale;
- const maxRockets=Math.max(1,Math.round(4*amount)),maxSparks=Math.round(650*amount);
  const cv=document.createElement('canvas');layer.append(cv);
- const g=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);let W,H;
- const fit=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)};
- fit();addEventListener('resize',fit);
+ const g=cv.getContext('2d',{alpha:true,desynchronized:true});
+ if(!g){cv.remove();particles(layer,STILL,scale);return}
  const K=['#ff2d55','#ffb000','#16c47f','#1da1f2','#8b5cf6','#f43f9d','#ff7a1a','#f5d90a'];
- let rk=[],sp=[],last=performance.now(),next=0,raf,lastHover=-Infinity;
- function burst(x,y){
-  const a1=K[Math.random()*K.length|0],a2=K[Math.random()*K.length|0],t=Math.random(),n=Math.max(9,Math.round((t<.3?36:72)*amount));
-  for(let i=0;i<n&&sp.length<maxSparks;i++){
-   const a=Math.PI*2*i/n+R(0,.1),v=(t<.3?170:R(40,230))*size;
-   sp.push({x,y,px:x,py:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:0,m:R(1.1,1.9)*(t>.85?1.5:1),c:i%3?a1:a2,w:(t>.85?1.6:2.4)*size,gr:(t>.85?60:120)*size});
+ const FADE=[.17,.35,.58,.94];
+ const groups=Array.from({length:K.length*FADE.length},()=>[]);
+ const maxRockets=Math.max(1,Math.min(3,Math.round(2*amount)));
+ const maxSparks=Math.min(240,Math.max(36,Math.round(135*amount)));
+ let rk=[],sp=[],W=1,H=1,ratio=1,raf=0,disposed=false,dirty=true;
+ let lastPaint=0,next=0,lastHover=-Infinity,pointer=null,framePeriod=1000/30,slowFrames=0,budget=maxSparks;
+ function fit(){
+  W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);
+  ratio=Math.min(1,Math.sqrt(1100000/(W*H)));
+  const w=Math.max(1,Math.floor(W*ratio)),h=Math.max(1,Math.floor(H*ratio));
+  if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;
+  g.setTransform(w/W,0,0,h/H,0,0);g.lineCap='round';g.globalAlpha=1;
+  // Discard offscreen old particles after orientation/window changes.
+  rk.length=0;sp.length=0;dirty=false;
+ }
+ function resize(){dirty=true}
+ function burst(x,y,small=false){
+  const a1=Math.random()*K.length|0,a2=Math.random()*K.length|0,ringBurst=Math.random()<.35;
+  const count=Math.min(budget-sp.length,Math.max(8,Math.round((small?18:ringBurst?28:38)*amount)));
+  if(count<1)return;
+  const angle=R(0,Math.PI*2);
+  for(let i=0;i<count;i++){
+   const a=angle+i*Math.PI*2/count+R(-.06,.06),v=(ringBurst?R(125,165):R(50,205))*size;
+   sp.push({x,y,px:x,py:y,vx:Math.cos(a)*v*Math.min(.52,Math.min(185,W*.16)/(380*size)),vy:Math.sin(a)*v*.8,l:0,m:R(.95,1.6),c:i%3?a1:a2});
   }
  }
+ // Pointer events only record the latest position; hit testing occurs once
+ // per rendered frame, with a cooldown and strict spark budget.
  function hover(e){
-  if(e.pointerType==='touch')return;
-  const now=performance.now();
-  if(now-lastHover<650/speed||sp.length>maxSparks*.75)return;
-  const x=e.clientX,y=e.clientY;
-  if(rk.some(r=>Math.hypot(r.x-x,r.y-y)<60)||sp.some(p=>Math.hypot(p.x-x,p.y-y)<36)){
-   lastHover=now;burst(x,y);
+  if(e.pointerType==='touch'||document.hidden||layer.classList.contains('is-working')||(e.clientX>innerWidth*.17&&e.clientX<innerWidth*.83)||e.target?.closest?.('button,input,textarea,select,a[href],[role="button"]'))return;
+  pointer={x:e.clientX,y:e.clientY};
+ }
+ function react(now){
+  if(!pointer)return;
+  const p=pointer;pointer=null;
+  if(now-lastHover<1100||sp.length>budget*.7)return;
+  const near=(q,r)=>{const x=q.x-p.x,y=q.y-p.y;return x*x+y*y<r*r};
+  if(rk.some(r=>near(r,48))||sp.some(s=>near(s,32))){
+   lastHover=now;burst(p.x,p.y,true);
   }
  }
- addEventListener('pointermove',hover,{passive:true,capture:true});
+ function render(now,dt){
+  if(dirty)fit();
+  g.clearRect(0,0,W,H);
+  // Lightweight Canvas clipping keeps sparks out of the central work area.
+  const lane=Math.min(185,W*.16);g.save();g.beginPath();g.rect(0,0,lane,H);g.rect(W-lane,0,lane,H);g.clip();
+  if(now>=next&&rk.length<maxRockets){
+   const band=Math.min(150,W*.11),edge=R(band*.35,band*.8),x=Math.random()<.5?edge:W-edge,y=H+6;
+   rk.push({x,y,tx:x,ty:y,vx:R(-8,8),vy:-R(480,650)*Math.max(H,500)/800,target:H*R(.14,.34)});
+   next=now+Math.max(400,R(900,1550)/(speed*amount));
+  }
+  // One path for all gold rocket tails and one for their bright tips.
+  g.beginPath();let keep=0;
+  for(let i=0;i<rk.length;i++){
+   const r=rk[i];r.tx+=(r.x-r.tx)*Math.min(1,dt*8);r.ty+=(r.y-r.ty)*Math.min(1,dt*8);
+   r.x+=r.vx*dt;r.y+=r.vy*dt;
+   if(r.y<=r.target){burst(r.x,r.y);continue}
+   g.moveTo(r.tx,r.ty);g.lineTo(r.x,r.y);rk[keep++]=r;
+  }
+  rk.length=keep;
+  if(keep){
+   g.strokeStyle='#ffb42d';g.globalAlpha=.72;g.lineWidth=2.1*size;g.stroke();
+   g.beginPath();for(const r of rk){g.moveTo(r.x,r.y);g.lineTo(r.x+.1,r.y+1)}
+   g.globalAlpha=1;g.strokeStyle='#fff2ba';g.lineWidth=2.8*size;g.stroke();
+  }
+  react(now);
+  for(const b of groups)b.length=0;
+  const damping=Math.pow(.985,dt*60);keep=0;
+  for(let i=0;i<sp.length;i++){
+   const p=sp[i];p.l+=dt;if(p.l>=p.m)continue;
+   p.px=p.x;p.py=p.y;p.vx*=damping;p.vy=p.vy*damping+100*size*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+   if(p.x<-50||p.x>W+50||p.y>H+50||p.y<-100)continue;
+   sp[keep++]=p;
+   const fade=Math.max(0,Math.min(FADE.length-1,Math.floor((1-p.l/p.m)*FADE.length)));
+   groups[p.c*FADE.length+fade].push(p);
+  }
+  sp.length=keep;
+  // Draw each color/opacity group once. A broad translucent stroke adds
+  // luminosity without expensive Canvas shadowBlur or per-spark compositing.
+  for(let i=0;i<groups.length;i++){
+   const b=groups[i];if(!b.length)continue;
+   g.beginPath();for(const p of b){g.moveTo(p.px,p.py);g.lineTo(p.x,p.y)}
+   g.strokeStyle=K[Math.floor(i/FADE.length)];
+   const alpha=FADE[i%FADE.length];
+   g.globalAlpha=alpha*.18;g.lineWidth=4*size;g.stroke();
+   g.globalAlpha=alpha;g.lineWidth=1.65*size;g.stroke();
+  }
+  g.globalAlpha=1;g.restore();
+ }
  function tick(now){
-  const dt=Math.min((now-last)/1000,.05)*speed;last=now;
-  g.clearRect(0,0,W,H);g.lineCap='round';
-  if(now>next&&rk.length<maxRockets){for(let i=Math.random()<.3?2:1;i>0&&rk.length<maxRockets;i--)rk.push({x:W*R(.1,.9),y:H+8,vx:R(-30,30),vy:-R(480,700)*Math.max(H,500)/800,ty:H*R(.15,.5),t:[]});next=now+R(500,1400)/(speed*amount)}
-  rk=rk.filter(r=>{
-   r.t.push([r.x,r.y]);if(r.t.length>9)r.t.shift();r.x+=r.vx*dt;r.y+=r.vy*dt;
-   g.strokeStyle='#f59e0b';g.lineWidth=2.4*size;
-   for(let i=1;i<r.t.length;i++){g.globalAlpha=i/r.t.length*.85;g.beginPath();g.moveTo(r.t[i-1][0],r.t[i-1][1]);g.lineTo(r.t[i][0],r.t[i][1]);g.stroke()}
-   if(r.y<=r.ty){burst(r.x,r.y);return false}return true;
-  });
-  sp=sp.filter(s=>{
-   s.l+=dt;if(s.l>s.m)return false;
-   s.px=s.x;s.py=s.y;const damping=Math.pow(.985,dt*60);s.vx*=damping;s.vy=s.vy*damping+s.gr*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;
-   g.globalAlpha=Math.pow(1-s.l/s.m,1.3);g.strokeStyle=s.c;g.lineWidth=s.w;g.shadowColor=s.c;g.shadowBlur=6*size;
-   g.beginPath();g.moveTo(s.px,s.py);g.lineTo(s.x,s.y);g.stroke();return true;
-  });
-  g.shadowBlur=0;g.globalAlpha=1;
+  raf=0;if(disposed||document.hidden||layer.classList.contains('is-working'))return;
+  if(lastPaint&&now-lastPaint<framePeriod-1){raf=requestAnimationFrame(tick);return}
+  const elapsed=lastPaint?now-lastPaint:framePeriod;
+  lastPaint=now;const start=performance.now();
+  render(now,Math.min(elapsed,80)/1000*speed);
+  // If this machine is still struggling, degrade gracefully and stay light.
+  if(performance.now()-start>15||elapsed>Math.max(75,framePeriod*1.8))slowFrames++;
+  else slowFrames=Math.max(0,slowFrames-1);
+  if(slowFrames>=6&&framePeriod<50){
+   framePeriod=50;budget=Math.max(25,Math.floor(maxSparks*.65));
+   if(sp.length>budget)sp.length=budget;slowFrames=0;
+  }
   raf=requestAnimationFrame(tick);
  }
- raf=requestAnimationFrame(tick);
- stop=()=>{cancelAnimationFrame(raf);removeEventListener('resize',fit);removeEventListener('pointermove',hover,true)};
+ function visibility(){
+  if(disposed)return;
+  cancelAnimationFrame(raf);raf=0;pointer=null;rk.length=0;sp.length=0;lastPaint=0;next=0;
+  if(document.hidden||layer.classList.contains('is-working')){g.clearRect(0,0,W,H);return}
+  dirty=true;raf=requestAnimationFrame(tick);
+ }
+ addEventListener('resize',resize,{passive:true});
+ addEventListener('pointermove',hover,{passive:true,capture:true});
+ document.addEventListener('visibilitychange',visibility);
+ layer.addEventListener('fest-work-state',visibility);
+ if(!document.hidden)raf=requestAnimationFrame(tick);
+ stop=()=>{disposed=true;cancelAnimationFrame(raf);raf=0;rk.length=0;sp.length=0;pointer=null;removeEventListener('resize',resize);removeEventListener('pointermove',hover,true);document.removeEventListener('visibilitychange',visibility);layer.removeEventListener('fest-work-state',visibility)};
 }
 // Three appearances in every three-minute interval: first at 4 seconds,
  // then every 60 seconds, alternating screen edges. Cancel on theme changes.
@@ -948,7 +1079,7 @@ function santaPeek(layer,scale){
  function hide(){visible=false;santa.classList.remove('is-visible');santa.classList.remove('is-hovered')}
  function show(){
   if(disposed)return;
-  if(!document.hidden){
+  if(!document.hidden&&!layer.classList.contains('is-working')){
    santa.className='santaPeek'+(right?' is-right':'');
    santa.style.top=R(18,60)+'%';
    // Force the side-specific hidden transform before opening.
@@ -959,15 +1090,30 @@ function santaPeek(layer,scale){
   showTimer=setTimeout(show,60000);
  }
  function hover(e){
-  if(!visible||e.pointerType==='touch')return;
+  if(!visible||e.pointerType==='touch'||layer.classList.contains('is-working')||e.target?.closest?.('button,input,textarea,select,a[href],[role="button"]'))return;
   const b=santa.getBoundingClientRect(),hit=e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom;
   if(hit)santa.classList.add('is-hovered');else santa.classList.remove('is-hovered');
  }
  function clearHover(){santa.classList.remove('is-hovered')}
  addEventListener('pointermove',hover,{passive:true,capture:true});
  addEventListener('blur',clearHover);
+ layer.addEventListener('fest-work-state',hide);
  showTimer=setTimeout(show,4000);
- return ()=>{disposed=true;clearTimeout(showTimer);clearTimeout(hideTimer);removeEventListener('pointermove',hover,true);removeEventListener('blur',clearHover);hide()};
+ return ()=>{disposed=true;clearTimeout(showTimer);clearTimeout(hideTimer);removeEventListener('pointermove',hover,true);removeEventListener('blur',clearHover);layer.removeEventListener('fest-work-state',hide);hide()};
+}
+// Keep animations running through clicks, typing, scrolling and dialogs.
+// Lower stacking and pointer-events:none protect the working interface.
+// The only automatic pause is when the browser tab is actually hidden.
+function quietWorkGuard(layer){
+ let hidden=false;
+ function sync(){
+  const next=Boolean(document.hidden);
+  if(next===hidden)return;
+  hidden=next;layer.classList.toggle('is-working',hidden);
+  layer.dispatchEvent(new Event('fest-work-state'));
+ }
+ document.addEventListener('visibilitychange',sync);sync();
+ return ()=>document.removeEventListener('visibilitychange',sync);
 }
 function unmount(){stop();stop=()=>{};document.getElementById('festivalArt')?.remove();cur=''}
 function mount(name,prefs=PREF_DEFAULTS){
@@ -975,6 +1121,7 @@ function mount(name,prefs=PREF_DEFAULTS){
  const normalized=normalizePrefs(prefs),scale={speed:normalized.speed/100,size:normalized.size/100,amount:normalized.amount/100};
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const layer=document.createElement('div');layer.id='festivalArt';layer.setAttribute('aria-hidden','true');
+ if(name==='Christmas')layer.classList.add('is-christmas');
  if(name==='Sinhala and Tamil New Year')layer.style.setProperty('--fest-food-sprite','url('+FOOD_SPRITE+')');
  layer.style.setProperty('--fest-wave-dur',.9/scale.speed+'s');
  layer.style.setProperty('--fest-glow-dur',1.6/scale.speed+'s');
@@ -988,6 +1135,7 @@ function mount(name,prefs=PREF_DEFAULTS){
  document.body.append(layer);
  if(layer.querySelector('.p')){const prev=stop,cleanup=particleHover(layer);stop=()=>{cleanup();prev()}}
  if(name==='Christmas'&&!reduce){const prev=stop,cleanup=santaPeek(layer,scale);stop=()=>{cleanup();prev()}}
+ {const prev=stop,cleanup=quietWorkGuard(layer);stop=()=>{cleanup();prev()}}
 }
 return {themes:Object.keys(T),normalizePrefs,mount,unmount,current:()=>cur,themeFor,today:()=>themeFor(...colombo()),POYA,WEEK,FOOD,LANT,LOTUS,WHEEL,FLAG};
 })();
@@ -1187,6 +1335,14 @@ document.addEventListener('DOMContentLoaded',()=>{
                     <option value="Sinhala and Tamil New Year">Sinhala &amp; Tamil New Year</option>
                     <option value="Vesak">Vesak</option>
                     <option value="Poson">Poson</option>
+                    <option value="Thai Pongal">Thai Pongal</option>
+                    <option value="Maha Shivaratri">Maha Shivaratri</option>
+                    <option value="Eid al-Fitr">Eid al-Fitr</option>
+                    <option value="Easter">Easter</option>
+                    <option value="Eid al-Adha">Eid al-Adha</option>
+                    <option value="Esala Poya">Esala Poya</option>
+                    <option value="Milad-un-Nabi">Milad-un-Nabi</option>
+                    <option value="Deepavali">Deepavali</option>
                 </select>
                 <button type="button" class="festPreviewBtn" id="festPreviewBtn" aria-pressed="false">Preview</button>
             </div>
@@ -6705,57 +6861,91 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
      It does not touch, rename, or depend on anything else in the page.
      ══════════════════════════════════════════════════════════════════════ -->
 <style>
-    #bdayOverlay { position: fixed; inset: 0; z-index: 99999; display: none; align-items: center; justify-content: center; }
-    #bdayOverlay.show { display: flex; }
-    #bdayCanvas { position: fixed; inset: 0; z-index: 99998; pointer-events: none; }
-
-    .bday-card {
-        position: relative; z-index: 2; pointer-events: auto;
-        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a18cd1 100%);
-        padding: 38px 34px 32px; border-radius: 22px; text-align: center;
-        max-width: 90vw; width: 400px; box-shadow: 0 25px 70px rgba(0,0,0,0.45);
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        animation: bdayPopIn 0.55s cubic-bezier(.34,1.56,.64,1);
-    }
-    @keyframes bdayPopIn { 0% { transform: scale(0.4) translateY(40px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
-
-    .bday-emoji-row { font-size: 40px; margin-bottom: 6px; animation: bdayWiggle 1.6s ease-in-out infinite; }
-    @keyframes bdayWiggle { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
-
-    .bday-title { font-size: 22px; font-weight: 800; color: #5b21b6; margin: 4px 0 2px; text-shadow: 0 1px 0 rgba(255,255,255,0.6); }
-    .bday-names { font-size: 26px; font-weight: 900; color: #fff; margin: 6px 0 10px; text-shadow: 0 2px 6px rgba(0,0,0,0.25); line-height: 1.3; }
-    .bday-sub { font-size: 13px; color: #3f2d63; font-weight: 600; opacity: 0.9; }
-
-    .bday-close-btn {
-        margin-top: 18px; background: rgba(255,255,255,0.9); color: #5b21b6; border: none;
-        padding: 9px 22px; border-radius: 30px; font-weight: 800; font-size: 12px; letter-spacing: 0.5px;
-        cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-    @media (hover: hover) { .bday-close-btn:hover { background: #fff; } }
-
-    .bday-balloon {
-        position: absolute; bottom: -40px; width: 34px; height: 44px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-        opacity: 0.9; animation: bdayFloat 5.5s ease-in infinite;
-    }
-    .bday-balloon::after {
-        content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 24px;
-        background: rgba(255,255,255,0.5); transform: translateX(-50%);
-    }
-    @keyframes bdayFloat {
-        0%   { transform: translateY(0) translateX(0) rotate(-4deg); opacity: 0.95; }
-        50%  { transform: translateY(-260px) translateX(18px) rotate(4deg); }
-        100% { transform: translateY(-560px) translateX(-10px) rotate(-4deg); opacity: 0; }
-    }
+    /* New birthday celebration: gradients, an illustrated cake and finite,
+       compositor-friendly CSS bursts. The rest of the page stays clickable. */
+    #bdayOverlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;pointer-events:none!important;overflow:hidden}
+    #bdayOverlay.show{display:flex}
+    #bdayCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none!important}
+    #bdayPartyStage{position:absolute;inset:0;overflow:hidden;pointer-events:none!important;z-index:1}
+    #bdayPartyStage *{pointer-events:none!important}
+    .bday-card{position:relative;z-index:2;pointer-events:auto;background:radial-gradient(ellipse at 50% 2%,#3e315c 0%,#201f3e 42%,#151d36 100%);border:1px solid #f6cf9366;padding:28px 30px 25px;box-sizing:border-box;border-radius:23px;text-align:center;width:min(420px,94vw);max-height:min(92vh,570px);overflow-y:auto;box-shadow:0 14px 52px #10122566,0 0 0 5px #fff1cc13;font-family:'Segoe UI',system-ui,sans-serif;color:#fff;animation:bdayEntrance .65s cubic-bezier(.2,.85,.25,1) both}
+    .bday-card::before{content:"";position:absolute;pointer-events:none;top:0;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,#f8d696,#fff0ba,#f8d696,transparent)}
+    @keyframes bdayEntrance{0%{transform:translateY(22px) scale(.91);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+    .bday-cake{width:min(162px,52vw);height:auto;display:block;margin:0 auto 5px;overflow:visible;filter:drop-shadow(0 5px 7px #0a102749)}
+    .bday-cake .cake-base{animation:bdayCakeRise .5s .12s cubic-bezier(.2,.8,.25,1) both;transform-box:fill-box;transform-origin:center bottom}
+    .bday-cake .cake-top{animation:bdayCakeRise .6s .28s cubic-bezier(.2,.8,.25,1) both;transform-box:fill-box;transform-origin:center bottom}
+    .bday-cake .candles{animation:bdayCandles .55s .56s ease-out both;transform-box:fill-box;transform-origin:center bottom}
+    .bday-cake .flame{transform-box:fill-box;transform-origin:center bottom;animation:bdayFlame 1.15s ease-in-out infinite alternate}
+    .bday-cake .flame.f2{animation-delay:-.32s}.bday-cake .flame.f3{animation-delay:-.65s}
+    .bday-cake .cake-spark{transform-box:fill-box;transform-origin:center;animation:bdayTwinkle 2s ease-in-out infinite alternate}
+    .bday-cake .cake-spark.spark2{animation-delay:-.7s}
+    @keyframes bdayCakeRise{from{transform:translateY(17px) scale(.93);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+    @keyframes bdayCandles{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes bdayFlame{0%{transform:scale(.86,1.02) rotate(-5deg);opacity:.84}100%{transform:scale(1.11,.9) rotate(5deg);opacity:1}}
+    @keyframes bdayTwinkle{0%{opacity:.28;transform:scale(.75)}100%{opacity:1;transform:scale(1.12)}}
+    .bday-preview-label{display:inline-flex;align-items:center;margin:0 auto 3px;padding:3px 9px;border-radius:5px;background:#ffffff13;border:1px solid #f5d79655;color:#ffe3a9;font:700 10px/1.4 system-ui}
+    .bday-preview-label[hidden]{display:none!important}
+    .bday-title{font-size:clamp(24px,5vw,31px);font-weight:800;line-height:1.14;letter-spacing:-.6px;color:#fff6dc;margin:4px 0 7px;text-wrap:balance}
+    .bday-names{font-size:clamp(19px,4.5vw,25px);font-weight:800;line-height:1.26;color:#ffd795;margin:5px 0 10px;overflow-wrap:anywhere;animation:bdayNameIn .6s .32s both}
+    @keyframes bdayNameIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .bday-sub{font-size:13px;color:#e0e4f4;font-weight:500;line-height:1.55;margin:0 auto;max-width:295px}
+    .bday-close-btn{display:inline-flex;justify-content:center;align-items:center;margin-top:19px;background:linear-gradient(135deg,#ffe7ad,#f1c577);color:#2d2140;border:0;padding:10px 23px;border-radius:9px;font-weight:750;font-size:13px;cursor:pointer;box-shadow:0 3px 12px #0003;min-height:42px}
+    .bday-close-btn:hover{background:#fff0c6;color:#211b33}
+    .bday-close-btn:focus-visible{outline:3px solid #f7e7b8;outline-offset:3px}
+    .bday-confetti{position:absolute;left:var(--x);top:var(--y);width:var(--piece-w);height:var(--piece-h);border-radius:2px;background:var(--piece-color);animation:bdayBurst var(--piece-dur) cubic-bezier(.13,.65,.37,1) var(--piece-delay) both;will-change:transform,opacity}
+    .bday-confetti.dot{border-radius:50%}
+    .bday-confetti.ribbon{border-radius:3px;width:4px;height:17px}
+    @keyframes bdayBurst{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}8%{opacity:1}30%{transform:translate3d(var(--mid-x),var(--peak-y),0) rotate(var(--turn1));opacity:1}80%{opacity:.92}100%{transform:translate3d(var(--end-x),var(--end-y),0) rotate(var(--turn2));opacity:0}}
+    .bday-balloon{position:absolute;bottom:-75px;left:var(--balloon-x);width:var(--balloon-w);height:calc(var(--balloon-w)*1.22);border-radius:50% 50% 47% 47% / 46% 46% 55% 55%;background:radial-gradient(ellipse at 29% 24%,#fff9 0%,transparent 24%),linear-gradient(140deg,var(--balloon-light),var(--balloon-dark));box-shadow:inset -4px -7px 10px #0002;animation:bdayNewFloat var(--balloon-duration) ease-out var(--balloon-delay) both;opacity:0}
+    .bday-balloon::before{content:"";position:absolute;bottom:-4px;left:calc(50% - 4px);border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:5px solid var(--balloon-dark)}
+    .bday-balloon::after{content:"";position:absolute;top:calc(100% + 4px);left:50%;width:1px;height:33px;background:#ffffffa0;transform:rotate(9deg);transform-origin:top}
+    @keyframes bdayNewFloat{0%{transform:translate3d(0,0,0) rotate(-7deg);opacity:0}12%{opacity:.94}48%{transform:translate3d(var(--balloon-drift),-48vh,0) rotate(7deg);opacity:.9}100%{transform:translate3d(0,-115vh,0) rotate(-5deg);opacity:0}}
+    @media(max-width:480px){.bday-card{padding:21px 19px 20px}.bday-cake{width:132px}}
+    @media(prefers-reduced-motion:reduce){#bdayOverlay .bday-card,#bdayOverlay .bday-names,#bdayOverlay .bday-cake *{animation:none!important}#bdayPartyStage{display:none!important}}
+    @media print{#bdayOverlay{display:none!important}}
 </style>
-
 <div id="bdayOverlay">
-    <canvas id="bdayCanvas"></canvas>
-    <div class="bday-card" id="bdayCard">
-        <div class="bday-emoji-row">🎉🎂🎈</div>
-        <div class="bday-title">Happy Birthday!</div>
-        <div class="bday-names" id="bdayNamesText">—</div>
-        <div class="bday-sub">Wishing you a fantastic day from the whole team 💙</div>
-        <button class="bday-close-btn" onclick="closeBdayBanner()">Close</button>
+    <!-- The legacy canvas remains available to the technician milestone celebration. -->
+    <canvas id="bdayCanvas" aria-hidden="true"></canvas>
+    <div id="bdayPartyStage" aria-hidden="true"></div>
+    <div class="bday-card" id="bdayCard" role="region" aria-labelledby="bdayTitle">
+        <svg class="bday-cake" aria-hidden="true" viewBox="0 0 170 127" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bdayPlate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d8def4"/><stop offset="1" stop-color="#8594c7"/></linearGradient>
+                <linearGradient id="bdayCakePink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb9b8"/><stop offset="1" stop-color="#df718e"/></linearGradient>
+                <linearGradient id="bdayCakeCream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4d7"/><stop offset="1" stop-color="#f1d1a9"/></linearGradient>
+                <radialGradient id="bdayFire"><stop stop-color="#fffde5"/><stop offset=".55" stop-color="#ffdd70"/><stop offset="1" stop-color="#fa9a3f"/></radialGradient>
+            </defs>
+            <g class="cake-base">
+                <ellipse cx="85" cy="117" rx="64" ry="7.5" fill="url(#bdayPlate)" stroke="#c1cdef"/>
+                <path d="M31 79Q85 67 139 79V106Q139 114 85 115Q31 114 31 106Z" fill="url(#bdayCakePink)" stroke="#bc6580" stroke-width="1.1"/>
+                <ellipse cx="85" cy="79" rx="54" ry="11" fill="#fdd6ce"/>
+                <path d="M31 87Q38 96 44 87T57 87T71 87T85 87T99 87T113 87T127 87T139 87V80Q85 69 31 80Z" fill="#fff0d9"/>
+                <g fill="#fff1cc"><circle cx="47" cy="105" r="2.4"/><circle cx="66" cy="103" r="2.4"/><circle cx="85" cy="105" r="2.4"/><circle cx="104" cy="103" r="2.4"/><circle cx="123" cy="105" r="2.4"/></g>
+            </g>
+            <g class="cake-top">
+                <path d="M49 54Q85 44 121 54V78Q120 84 85 84Q50 84 49 78Z" fill="url(#bdayCakeCream)" stroke="#d4aa87"/>
+                <ellipse cx="85" cy="54" rx="36" ry="8.2" fill="#fff4e4"/>
+                <path d="M49 59Q57 68 64 59T78 59T92 59T106 59T121 59V54Q85 46 49 54Z" fill="#e99cb0"/>
+                <path d="M58 74h54" stroke="#deac93" stroke-width="1.4" stroke-dasharray="2.3 4.2" stroke-linecap="round"/>
+                <g fill="#f7c45b"><circle cx="58" cy="53" r="2.5"/><circle cx="111" cy="53" r="2.5"/></g>
+            </g>
+            <g class="candles">
+                <g stroke="#d7ac79" stroke-width=".65"><rect x="67" y="34" width="6" height="19" rx="1.5" fill="#faf0ab"/><rect x="82" y="29" width="6" height="23" rx="1.5" fill="#b1e1d8"/><rect x="97" y="34" width="6" height="19" rx="1.5" fill="#f5bad1"/></g>
+                <g stroke="#fff" stroke-width="1.2"><path d="M67 40l6-3M67 47l6-3M82 36l6-3M82 44l6-3M97 40l6-3M97 47l6-3"/></g>
+                <g stroke="#8e6b48" stroke-width="1.2"><path d="M70 34v-3M85 29v-3M100 34v-3"/></g>
+                <path class="flame" d="M70 18C74 24 76 27 70 31C64 29 65 24 70 18Z" fill="url(#bdayFire)"/>
+                <path class="flame f2" d="M85 13C90 20 91 23 85 26C79 24 80 19 85 13Z" fill="url(#bdayFire)"/>
+                <path class="flame f3" d="M100 18C104 24 106 28 100 31C94 29 95 24 100 18Z" fill="url(#bdayFire)"/>
+            </g>
+            <g class="cake-spark" fill="#ffe3a0"><path d="M28 24l2.7 7.3L38 34l-7.3 2.7L28 44l-2.7-7.3L18 34l7.3-2.7Z"/><circle cx="36" cy="15" r="2"/></g>
+            <g class="cake-spark spark2" fill="#e7b3e6"><path d="M135 20l2.4 6.6L144 29l-6.6 2.4L135 38l-2.4-6.6L126 29l6.6-2.4Z"/><circle cx="144" cy="44" r="2.2"/></g>
+        </svg>
+        <div class="bday-preview-label" id="bdayPreviewLabel" hidden>Preview only</div>
+        <div class="bday-title" id="bdayTitle">Happy Birthday!</div>
+        <div class="bday-names" id="bdayNamesText" aria-live="polite">—</div>
+        <div class="bday-sub">Wishing you a wonderful day and a year filled with happiness and success, from the whole team.</div>
+        <button type="button" class="bday-close-btn" id="bdayContinueBtn" onclick="closeBdayBanner()">Continue</button>
     </div>
 </div>
 
@@ -6800,73 +6990,104 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
     }
 
     var bdayConfettiRunning = false;
+    var bdayCleanupTimer = 0;
+    var bdayPreviewActive = false;
+    var bdayPreviewReturnMode = "upcoming";
+    function clearBdayEffects() {
+        clearTimeout(bdayCleanupTimer);
+        bdayCleanupTimer = 0;
+        bdayConfettiRunning = false;
+        var stage = document.getElementById('bdayPartyStage');
+        if (stage) stage.replaceChildren();
+    }
+
     function runBdayConfetti() {
-        var canvas = document.getElementById('bdayCanvas');
-        var ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-        var colors = ['#ff6b6b', '#ffd166', '#06d6a0', '#4cc9f0', '#a18cd1', '#f72585'];
-        var pieces = [];
-        for (var i = 0; i < 140; i++) {
-            pieces.push({
-                x: Math.random() * canvas.width,
-                y: -20 - Math.random() * canvas.height,
-                w: 6 + Math.random() * 6,
-                h: 8 + Math.random() * 10,
-                color: colors[Math.floor(Math.random() * colors.length)],
-                speed: 2 + Math.random() * 3,
-                drift: (Math.random() - 0.5) * 2,
-                rot: Math.random() * 360,
-                rotSpeed: (Math.random() - 0.5) * 10
-            });
+        var stage = document.getElementById('bdayPartyStage');
+        if (!stage || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var colors = ['#f7d78e','#ed7c9b','#79d9bf','#a4baf8','#f9a573','#d7b6f4'];
+        var small = innerWidth <= 600, count = small ? 24 : 44;
+        var width = Math.min(innerWidth, 1440), height = Math.min(innerHeight, 1000);
+        var fragment = document.createDocumentFragment();
+        for (var i = 0; i < count; i++) {
+            var left = i % 2 === 0, direction = left ? 1 : -1;
+            var p = document.createElement('span');
+            p.className = 'bday-confetti' + (i % 6 === 0 ? ' dot' : i % 5 === 0 ? ' ribbon' : '');
+            var distance = (.10 + Math.random() * .30) * width;
+            var end = (.13 + Math.random() * .33) * width * direction;
+            p.style.setProperty('--x',left?'2%':'98%');
+            p.style.setProperty('--y',(58 + Math.random()*10)+'%');
+            p.style.setProperty('--piece-w',(5 + Math.random()*4)+'px');
+            p.style.setProperty('--piece-h',(8 + Math.random()*6)+'px');
+            p.style.setProperty('--piece-color',colors[i % colors.length]);
+            p.style.setProperty('--mid-x',(direction*distance)+'px');
+            p.style.setProperty('--peak-y',(-height*(.18+Math.random()*.48))+'px');
+            p.style.setProperty('--end-x',end+'px');
+            p.style.setProperty('--end-y',(height*(.34+Math.random()*.3))+'px');
+            p.style.setProperty('--turn1',(direction*(120+Math.random()*200))+'deg');
+            p.style.setProperty('--turn2',(direction*(400+Math.random()*350))+'deg');
+            p.style.setProperty('--piece-dur',(3.2+Math.random()*1.9)+'s');
+            p.style.setProperty('--piece-delay',(Math.random()*.38)+'s');
+            fragment.appendChild(p);
         }
+        stage.appendChild(fragment);
         bdayConfettiRunning = true;
-        var startTime = Date.now();
-        function frame() {
-            if (!bdayConfettiRunning) return;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            var elapsed = Date.now() - startTime;
-            pieces.forEach(function (p) {
-                p.y += p.speed; p.x += p.drift; p.rot += p.rotSpeed;
-                ctx.save();
-                ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
-                ctx.fillStyle = p.color;
-                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-                ctx.restore();
-            });
-            if (elapsed < 6000) {
-                requestAnimationFrame(frame);
-            } else {
-                bdayConfettiRunning = false;
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-            }
-        }
-        requestAnimationFrame(frame);
     }
 
-    function spawnBalloons(card) {
-        var colors = ['#ff6b6b', '#ffd166', '#06d6a0', '#4cc9f0', '#a18cd1', '#f72585'];
-        var positions = [-60, -20, 20, 60, 100, -100];
-        positions.forEach(function (leftOffset, i) {
-            var b = document.createElement('div');
-            b.className = 'bday-balloon';
-            b.style.background = colors[i % colors.length];
-            b.style.left = 'calc(50% + ' + leftOffset + 'px)';
-            b.style.animationDelay = (i * 0.4) + 's';
-            document.getElementById('bdayOverlay').appendChild(b);
+    function spawnBalloons() {
+        var stage = document.getElementById('bdayPartyStage');
+        if (!stage || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var shades = [['#ffaac6','#d65c88'],['#ffe3a4','#e4a847'],['#b3e7df','#56afa6'],['#c3c7fa','#8895dd']];
+        var small = innerWidth <= 600, positions = small ? [5,13,81,90] : [4,9,15,21,76,82,88,94];
+        var fragment = document.createDocumentFragment();
+        positions.forEach(function(x,i){
+            var b = document.createElement('span'), shade = shades[i % shades.length];
+            b.className='bday-balloon';
+            b.style.setProperty('--balloon-x',x+'%');
+            b.style.setProperty('--balloon-w',(small?24+Math.random()*8:31+Math.random()*12)+'px');
+            b.style.setProperty('--balloon-light',shade[0]);
+            b.style.setProperty('--balloon-dark',shade[1]);
+            b.style.setProperty('--balloon-drift',(i%2?17:-17)+'px');
+            b.style.setProperty('--balloon-duration',(4.8+Math.random()*1.6)+'s');
+            b.style.setProperty('--balloon-delay',(i%4)*.24+'s');
+            fragment.appendChild(b);
         });
+        stage.appendChild(fragment);
     }
 
-    function showBdayBanner(names) {
-        document.getElementById('bdayNamesText').innerText = names.join(' & ');
-        document.getElementById('bdayOverlay').classList.add('show');
+    function showBdayBanner(names, preview) {
+        if (!Array.isArray(names) || !names.length) return;
+        clearBdayEffects();
+        var overlay = document.getElementById('bdayOverlay');
+        bdayPreviewActive = preview === true;
+        document.getElementById('bdayPreviewLabel').hidden = !bdayPreviewActive;
+        document.getElementById('bdayContinueBtn').textContent = bdayPreviewActive ? 'Close preview' : 'Continue';
+        document.getElementById('bdayNamesText').textContent = names.join(' & ');
+        overlay.classList.add('show');
+        // CSS-only finite animations: no per-frame canvas drawing or loops.
         runBdayConfetti();
         spawnBalloons();
+        if (bdayConfettiRunning) bdayCleanupTimer = setTimeout(clearBdayEffects, 7500);
     }
 
     function closeBdayBanner() {
-        bdayConfettiRunning = false;
+        var wasPreview = bdayPreviewActive;
+        bdayPreviewActive = false;
+        clearBdayEffects();
         document.getElementById('bdayOverlay').classList.remove('show');
-        document.querySelectorAll('.bday-balloon').forEach(function (b) { b.remove(); });
+        document.getElementById('bdayPreviewLabel').hidden = true;
+        document.getElementById('bdayContinueBtn').textContent = 'Continue';
+        if (wasPreview && typeof openBdayList === 'function') {
+            openBdayList();
+            if (bdayPreviewReturnMode === 'all') renderBdayList('all');
+        }
+    }
+
+    // Admin-only preview invokes the real animation using a sample name.
+    // No changes to the clock, stored birthdays, or any account data.
+    function previewBdayAnimation() {
+        bdayPreviewReturnMode = document.getElementById('blTabAll')?.classList.contains('active') ? 'all' : 'upcoming';
+        if (typeof closeBdayList === 'function') closeBdayList();
+        showBdayBanner(['Sample Team Member'], true);
     }
 
     // Shows on EVERY page load and refresh, all day long, as long as today matches a birthday.
@@ -7685,6 +7906,13 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
     .bl-tab { flex:1; padding:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#475569; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer; min-height:0 !important; }
     .bl-tab.active { background:#7c3aed; border-color:#7c3aed; color:#fff; }
     .bl-body { padding:10px 14px 16px; overflow-y:auto; }
+    .bl-preview-footer{padding:10px 14px 14px;display:flex;border-top:1px solid #e2e8f0;background:#f8fafc}
+    .bl-preview-btn{width:100%;border:1px solid #c4b5fd;border-radius:8px;background:#ede9fe;color:#5b21b6;cursor:pointer;padding:10px 12px;font-size:12px;font-weight:750}
+    .bl-preview-btn:hover{background:#ddd6fe}
+    .bl-preview-btn:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}
+    body.dark-mode .bl-preview-footer{background:#1e293b;border-color:#334155}
+    body.dark-mode .bl-preview-btn{background:#312e81;border-color:#6366f1;color:#e0e7ff}
+    body.dark-mode .bl-preview-btn:hover{background:#4338ca}
     .bl-month { font-size:11px; font-weight:800; text-transform:uppercase; color:#7c3aed; margin:12px 0 4px; letter-spacing:0.5px; }
     .bl-row { display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:8px; border:1px solid #f1f5f9; margin-bottom:5px; background:#fff; }
     .bl-row.today { background:linear-gradient(135deg,#fef3c7,#fce7f3); border-color:#fcd34d; }
@@ -7711,6 +7939,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
             <button type="button" class="bl-tab" id="blTabAll" onclick="renderBdayList('all')">All (by month)</button>
         </div>
         <div class="bl-body" id="bdayListBody"></div>
+        <div class="bl-preview-footer"><button type="button" class="bl-preview-btn" onclick="previewBdayAnimation()">▶ Preview birthday animation</button></div>
     </div>
 </div>
 
@@ -7769,7 +7998,7 @@ fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(requestBody) })
     };
     window.openBdayList = function () { renderBdayList('upcoming'); document.getElementById('bdayListOverlay').classList.add('show'); };
     window.closeBdayList = function () { document.getElementById('bdayListOverlay').classList.remove('show'); };
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBdayList(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (bdayPreviewActive) closeBdayBanner(); else closeBdayList(); } });
 
     // ── Inject into the top session bar ─────────────────────────────────
     function setup() {
